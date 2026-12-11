@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/hero.jpg" alt="Readme Palette - MK18.Dev">
+  <img src="docs/brand/banner.svg" alt="Readme Palette - هر عدد باید از فایل بیاید">
 </p>
 
 <div align="center">
@@ -38,6 +38,12 @@ Three files and one test. [`palette/tokens.json`](palette/tokens.json) holds the
 
 It refuses to approve a page whose count is stale, even when the right number appears somewhere else in the file. That was the first bug this repository found in its own earlier draft: a loose substring check passed a wrong table cell because the correct number was three paragraphs below.
 
+
+<p align="center">
+  <img src="docs/brand/hero.jpg" alt="Readme Palette - MK18.Dev">
+</p>
+
+The banner is drawn, not photographed: the circuit dashes keep walking, the glow breathes and a soft scan crosses the field, all as SMIL inside the SVG, so it moves even when GitHub serves it as a plain image. The two faces are subset to the glyphs it draws (6 KB and 4 KB) and embedded as data URIs, so the type is the same on a machine that has neither font.
 ## ⚙ How it works
 
 The order is fixed: tokens, then assets, then prose, then the contract. Editing the SVG by hand is the one move that breaks the drift test, on purpose.
@@ -90,20 +96,6 @@ Eleven tests: the repository passes all checks; a stale count, a reordered headi
 
 The chart is drawn by [star-history.com](https://star-history.com) from the repository itself, so it stays empty until the first star arrives. Nothing in this file counts stars; the service reads them when the page is opened.
 
-## 🗂 Repository layout
-
-```text
-palette/tokens.json     colours, fonts, section order, emojis, banned words
-palette/project.json    wordmark, tagline, emblem mode
-palette/brand.py        renders docs/brand/banner.svg and social.svg
-palette/contract.py     the ten checks this page must pass
-palette/scaffold.py     stamps the format into another repository
-template/README.md      the skeleton, English
-template/README.fa.md   the skeleton, Persian
-template/tests/         the two tests a stamped repository starts with
-docs/brand/hero.jpg     the wide picture at the top of this page
-docs/brand/             generated; never edited by hand
-```
 
 ## 📄 License
 

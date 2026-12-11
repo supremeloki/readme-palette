@@ -61,15 +61,6 @@ python -m unittest discover -s tests -t tests
 <!-- FILL: replace OWNER/REPO with the real slug once the repository is on GitHub. -->
 [![Star History Chart](https://api.star-history.com/svg?repos=OWNER/REPO&type=Date)](https://star-history.com/#OWNER/REPO&Date)
 
-## 🗂 Repository layout
-
-```text
-palette/tokens.json     colours, fonts, section order, emojis, banned words
-palette/project.json    wordmark, tagline, emblem mode
-palette/brand.py        renders docs/brand/banner.svg and social.svg
-palette/contract.py     the checks this page must pass
-docs/brand/             generated, never edited by hand
-```
 
 ## 📄 License
 

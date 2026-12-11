@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Render a repository's README banner and link card from one token file.
+"""Render a repository's README banner and link card from two JSON files.
 
 The look is the family style: ink field, one turquoise signal, a faint grid, a
-symmetric wave and a glow. The emblem is a monogram tile by default, so a
-project with no mark can still open its README with the same composition.
+symmetric wave and a glow, with poster type and a few slow loops drawn in SMIL
+so they still move when the file is opened as an image.
 
     python palette/brand.py                      # write both SVGs in place
     python palette/brand.py --png preview.png    # plus a screenshot of the banner
@@ -52,12 +52,35 @@ def font(tokens: dict[str, object], key: str) -> str:
     return ", ".join(f"'{name}'" if " " in str(name) else str(name) for name in families)
 
 
+def face(root: Path, filename: str, family: str) -> str:
+    """One woff2, inline, so the poster type looks the same on every machine."""
+    path = root / "palette" / "fonts" / filename
+    if not path.exists():
+        return ""
+    body = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"  @font-face {{ font-family: '{family}'; src: url(data:font/woff2;base64,{body}) format('woff2'); }}\n"
+
+
+def stylesheet(root: Path) -> str:
+    return (
+        "  <style>\n"
+        + face(root, "latin-display.woff2", "PosterLatin")
+        + face(root, "fa-display.woff2", "PosterPersian")
+        + "  </style>\n"
+    )
+
+
 def defs(colors: dict[str, str], step: int) -> str:
     return f"""  <defs>
     <radialGradient id="glow" cx="0.14" cy="0.35" r="0.62">
-      <stop offset="0" stop-color="{colors["signal"]}" stop-opacity="0.18"/>
+      <stop offset="0" stop-color="{colors["signal"]}" stop-opacity="0.22"/>
       <stop offset="1" stop-color="{colors["signal"]}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sweep" x1="0" x2="1">
+      <stop offset="0" stop-color="{colors["signal"]}" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="{colors["signal"]}" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="{colors["signal"]}" stop-opacity="0"/>
+    </linearGradient>
     <pattern id="grid" width="{step}" height="{step}" patternUnits="userSpaceOnUse">
       <path d="M {step} 0 L 0 0 0 {step}" fill="none" stroke="{colors["paper"]}" stroke-opacity="0.035" stroke-width="1"/>
     </pattern>
@@ -74,8 +97,25 @@ def wave(width: int, mid: float, amplitude: float, wavelength: float, phase: flo
     return "M " + " L ".join(points)
 
 
+def traces(width: int, colors: dict[str, str], animated: bool) -> str:
+    """Three circuit lines with dashes that keep walking."""
+    rows = ((64, 0.10), (170, 0.08), (206, 0.07))
+    markup = ""
+    for index, (y, alpha) in enumerate(rows):
+        d = f"M 0 {y} H {width * 0.3} L {width * 0.36} {y - 16} H {width * 0.62} L {width * 0.68} {y} H {width}"
+        dash = (
+            '<animate attributeName="stroke-dashoffset" values="0;-96" dur="7s" '
+            'repeatCount="indefinite"/>' if animated else ""
+        )
+        markup += (
+            f'  <path d="{d}" fill="none" stroke="{colors["signal"]}" stroke-opacity="{alpha}" '
+            f'stroke-width="1.2" stroke-dasharray="10 6" stroke-dashoffset="0">{dash}</path>\n'
+        )
+    return markup
+
+
 def emblem(root: Path, project: dict[str, object], cx: float, cy: float, radius: float,
-           colors: dict[str, str], latin: str) -> str:
+           colors: dict[str, str]) -> str:
     """Two official modes: a monogram tile, or an image the project already has."""
     mark = project.get("emblem")
     mode = str((mark or {}).get("mode", "monogram")) if isinstance(mark, dict) else "monogram"
@@ -98,17 +138,17 @@ def emblem(root: Path, project: dict[str, object], cx: float, cy: float, radius:
         return ""
     wordmark = project["wordmark"]
     assert isinstance(wordmark, dict)
-    letters = f"{str(wordmark['lead'])[0]}{str(wordmark['accent'])[0]}"
+    letters = f"{str(wordmark['lead'])[0]}{str(wordmark['accent'])[0]}".upper()
     return tile + (
-        f'  <text x="{cx}" y="{cy + radius * 0.26}" text-anchor="middle" font-family="{latin}" '
-        f'font-size="{radius * 0.78:.0f}" font-weight="600" fill="{colors["signal"]}">{letters}</text>\n'
+        f'  <text x="{cx}" y="{cy + radius * 0.3}" text-anchor="middle" font-family="PosterLatin" '
+        f'font-size="{radius * 0.82:.0f}" fill="{colors["signal"]}">{letters}</text>\n'
     )
 
 
-def mark_text(project: dict[str, object], colors: dict[str, str]) -> tuple[str, str]:
+def mark_text(project: dict[str, object]) -> tuple[str, str]:
     wordmark = project["wordmark"]
     assert isinstance(wordmark, dict)
-    return str(wordmark["lead"]), str(wordmark["accent"])
+    return str(wordmark["lead"]).upper(), str(wordmark["accent"]).upper()
 
 
 def banner_svg(root: Path, tokens: dict[str, object], project: dict[str, object]) -> str:
@@ -117,26 +157,29 @@ def banner_svg(root: Path, tokens: dict[str, object], project: dict[str, object]
     assert isinstance(voice, dict)
     maker = voice["maker"]
     assert isinstance(maker, dict)
-    lead, accent = mark_text(project, palette)
+    lead, accent = mark_text(project)
     width, height = BANNER
     latin = font(tokens, "latin")
     persian = font(tokens, "fa")
     version_label = version(root, tokens)
+    caption = str(voice.get("banner_en", voice["definition_en"]))
+    animated = bool(project.get("animation", True))
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{lead} {accent}</title>
   <desc id="desc">{voice["tagline_fa"]} - v{version_label}</desc>
-{defs(palette, 40)}  <rect width="{width}" height="{height}" rx="20" fill="{palette["ink"]}"/>
+{stylesheet(root)}{defs(palette, 40)}  <rect width="{width}" height="{height}" rx="20" fill="{palette["ink"]}"/>
   <rect width="{width}" height="{height}" rx="20" fill="url(#grid)"/>
-  <rect width="{width}" height="{height}" rx="20" fill="url(#glow)"/>
-  <path d="{wave(width, 197, 15, 62, 0)}" fill="none" stroke="{palette["signal"]}" stroke-opacity="0.12" stroke-width="1.6"/>
-{emblem(root, project, 96, 100, 48, palette, latin)}  <text x="164" y="95" font-family="{latin}" font-size="38" font-weight="600" letter-spacing="-0.4"><tspan fill="{palette["paper"]}">{lead} </tspan><tspan fill="{palette["signal"]}">{accent}</tspan></text>
-  <text x="166" y="120" font-family="{latin}" font-size="11.5" letter-spacing="0.2" fill="{palette["muted"]}">{voice.get("banner_en", voice["definition_en"])}</text>
-  <text x="852" y="96" text-anchor="start" direction="rtl" font-family="{persian}" font-size="20" fill="{palette["paper"]}" fill-opacity="0.94">{voice["tagline_fa"]}</text>
-  <path d="M 164 148 L 852 148" stroke="{palette["paper"]}" stroke-opacity="0.07" stroke-width="1"/>
-  <circle cx="20" cy="201" r="2.4" fill="{palette["signal"]}"/>
-  <text x="30" y="205" font-family="{latin}" font-size="10" letter-spacing="1.4" fill="{palette["muted"]}">v{version_label}</text>
-  <text x="852" y="205" text-anchor="end" font-family="{latin}" font-size="9.5" letter-spacing="2.4" fill="{palette["muted"]}">{str(maker["lead"]).upper()} {str(maker["name"]).upper()}</text>
+  <rect width="{width}" height="{height}" rx="20" fill="url(#glow)"><animate attributeName="opacity" values="0.55;1;0.55" dur="7s" repeatCount="indefinite"/></rect>
+{traces(width, palette, animated)}{emblem(root, project, 88, 104, 44, palette)}  <text x="152" y="100" font-family="PosterLatin, {latin}" font-size="44" letter-spacing="0.5"><tspan fill="{palette["paper"]}">{lead}</tspan><tspan fill="{palette["signal"]}"> {accent}</tspan></text>
+  <text x="154" y="124" font-family="PosterLatin, {latin}" font-size="10" letter-spacing="3.4" fill="{palette["muted"]}">{caption.upper()}</text>
+  <text x="828" y="96" text-anchor="start" direction="rtl" font-family="PosterPersian, {persian}" font-size="30" fill="{palette["paper"]}">{voice["tagline_fa"]}</text>
+  <text x="828" y="126" text-anchor="start" direction="rtl" font-family="PosterPersian, {persian}" font-size="13" fill="{palette["muted"]}">{voice["subtitle_fa"]}</text>
+  <path d="M 152 152 L 828 152" stroke="{palette["paper"]}" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="18 8"><animate attributeName="stroke-dashoffset" values="0;-104" dur="9s" repeatCount="indefinite"/></path>
+  <rect x="-160" y="0" width="160" height="{height}" fill="url(#sweep)"><animate attributeName="x" values="-160;{width}" dur="11s" repeatCount="indefinite"/></rect>
+  <circle cx="20" cy="203" r="2.6" fill="{palette["signal"]}"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1" dur="3.6s" repeatCount="indefinite"/></circle>
+  <text x="30" y="207" font-family="PosterLatin, {latin}" font-size="10" letter-spacing="1.6" fill="{palette["muted"]}">V{version_label}</text>
+  <text x="828" y="207" text-anchor="end" font-family="PosterLatin, {latin}" font-size="10" letter-spacing="3" fill="{palette["muted"]}">{str(maker["lead"]).upper()} {str(maker["name"]).upper()}</text>
 </svg>
 """
 
@@ -147,31 +190,34 @@ def social_svg(root: Path, tokens: dict[str, object], project: dict[str, object]
     assert isinstance(voice, dict)
     maker = voice["maker"]
     assert isinstance(maker, dict)
-    lead, accent = mark_text(project, palette)
+    lead, accent = mark_text(project)
     width, height = SOCIAL
     latin = font(tokens, "latin")
     persian = font(tokens, "fa")
     version_label = version(root, tokens)
+    animated = bool(project.get("animation", True))
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{lead} {accent}</title>
   <desc id="desc">{voice["tagline_fa"]} - {voice["definition_en"]}</desc>
-{defs(palette, 56)}  <rect width="{width}" height="{height}" fill="{palette["ink"]}"/>
+{stylesheet(root)}{defs(palette, 56)}  <rect width="{width}" height="{height}" fill="{palette["ink"]}"/>
   <rect width="{width}" height="{height}" fill="url(#grid)"/>
-  <rect width="{width}" height="{height}" fill="url(#glow)"/>
-  <path d="{wave(width, 585, 22, 92, 0)}" fill="none" stroke="{palette["signal"]}" stroke-opacity="0.14" stroke-width="2.4"/>
-{emblem(root, project, 128, 124, 68, palette, latin)}  <text x="232" y="118" font-family="{latin}" font-size="52" font-weight="600" letter-spacing="-0.8"><tspan fill="{palette["paper"]}">{lead} </tspan><tspan fill="{palette["signal"]}">{accent}</tspan></text>
-  <text x="236" y="150" font-family="{latin}" font-size="15" fill="{palette["muted"]}">{voice["definition_en"]}</text>
-  <text x="1100" y="118" text-anchor="start" direction="rtl" font-family="{persian}" font-size="24" fill="{palette["muted"]}">{voice["subtitle_fa"]}</text>
-  <text x="1100" y="286" text-anchor="start" direction="rtl" font-family="{persian}" font-size="58" fill="{palette["paper"]}">{voice["tagline_fa"]}</text>
-  <text x="1100" y="344" text-anchor="start" direction="rtl" font-family="{persian}" font-size="20" fill="{palette["muted"]}">{voice["definition_fa"]}</text>
-  <text x="96" y="540" font-family="{latin}" font-size="15" letter-spacing="0.4" fill="{palette["muted"]}">{maker["lead"]}</text>
-  <text x="96" y="564" font-family="{latin}" font-size="19" letter-spacing="0.4" fill="{palette["paper"]}">{maker["name"]}</text>
+  <rect width="{width}" height="{height}" fill="url(#glow)"><animate attributeName="opacity" values="0.55;1;0.55" dur="8s" repeatCount="indefinite"/></rect>
+{traces(width, palette, animated)}{emblem(root, project, 144, 150, 72, palette)}  <text x="248" y="150" font-family="PosterLatin, {latin}" font-size="92" letter-spacing="0.5"><tspan fill="{palette["paper"]}">{lead}</tspan></text>
+  <text x="252" y="240" font-family="PosterLatin, {latin}" font-size="92" letter-spacing="0.5" fill="{palette["signal"]}">{accent}</text>
+  <text x="256" y="278" font-family="PosterLatin, {latin}" font-size="14" letter-spacing="3.6" fill="{palette["muted"]}">ONE FORMAT · EVERY REPOSITORY</text>
+  <text x="1128" y="132" text-anchor="start" direction="rtl" font-family="PosterPersian, {persian}" font-size="26" fill="{palette["muted"]}">{voice["subtitle_fa"]}</text>
+  <text x="1128" y="330" text-anchor="start" direction="rtl" font-family="PosterPersian, {persian}" font-size="58" fill="{palette["paper"]}">{voice["tagline_fa"]}</text>
+  <text x="1128" y="384" text-anchor="start" direction="rtl" font-family="PosterPersian, {persian}" font-size="20" fill="{palette["muted"]}">{voice["definition_fa"]}</text>
+  <path d="M 96 452 L 1128 452" stroke="{palette["paper"]}" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="18 8"><animate attributeName="stroke-dashoffset" values="0;-104" dur="9s" repeatCount="indefinite"/></path>
+  <text x="96" y="512" font-family="PosterLatin, {latin}" font-size="13" letter-spacing="3.4" fill="{palette["muted"]}">{str(maker["lead"]).upper()}</text>
+  <text x="96" y="548" font-family="PosterLatin, {latin}" font-size="22" letter-spacing="2" fill="{palette["paper"]}">{str(maker["name"]).upper()}</text>
   <g>
-    <rect x="1028" y="512" width="164" height="44" rx="22" fill="none" stroke="{palette["signal"]}" stroke-opacity="0.35"/>
-    <text x="1110" y="541" text-anchor="middle" direction="rtl" font-family="{persian}" font-size="19" fill="{palette["signal"]}">{voice["motto_fa"]}</text>
+    <rect x="1004" y="500" width="124" height="46" rx="23" fill="none" stroke="{palette["signal"]}" stroke-opacity="0.35"/>
+    <text x="1066" y="530" text-anchor="middle" direction="rtl" font-family="PosterPersian, {persian}" font-size="18" fill="{palette["signal"]}">{voice["motto_fa"]}</text>
   </g>
-  <text x="1100" y="590" text-anchor="end" font-family="{latin}" font-size="13" letter-spacing="1.6" fill="{palette["muted"]}">v{version_label}</text>
+  <rect x="-200" y="0" width="200" height="{height}" fill="url(#sweep)"><animate attributeName="x" values="-200;{width}" dur="12s" repeatCount="indefinite"/></rect>
+  <text x="1128" y="592" text-anchor="end" font-family="PosterLatin, {latin}" font-size="13" letter-spacing="2" fill="{palette["muted"]}">V{version_label}</text>
 </svg>
 """
 

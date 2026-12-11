@@ -6,7 +6,7 @@
     "subtitle_fa": "زبان مشترک ریدمی",
     "tagline_fa": "هر عدد باید از فایل بیاید",
     "motto_fa": "شاهد، نه ادعا",
-    "banner_en": "One README format: banner, status, eight sections, a drift test.",
+    "banner_en": "One format \u00b7 every repository",
     "definition_en": "One README format for every repository: a banner, a status table, eight sections, a Persian mirror and a test that fails when the page drifts.",
     "definition_fa": "یک قالب ریدمی برای همهٔ مخزن‌ها: بنر، جدول وضعیت، هشت سرفصل، آینهٔ فارسی و تستی که وقتی صفحه از کد عقب بیفتد می‌شکند.",
     "maker": { "lead": "Cooked Up By", "name": "MK18.Dev" }

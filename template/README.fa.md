@@ -61,15 +61,6 @@ python -m unittest discover -s tests -t tests
 <!-- پر کن: OWNER/REPO را با نام واقعی مخزن عوض کن. -->
 [![Star History Chart](https://api.star-history.com/svg?repos=OWNER/REPO&type=Date)](https://star-history.com/#OWNER/REPO&Date)
 
-## 🗂 ساختار مخزن
-
-```text
-palette/tokens.json     رنگ، فونت، ترتیب سرفصل، ایموجی، واژه‌های ممنوع
-palette/project.json    نشان، شعار، حالت نشان
-palette/brand.py        بنر و کارت لینک را می‌سازد
-palette/contract.py     بررسی‌هایی که این صفحه باید پاس کند
-docs/brand/             تولیدشده؛ دستی ویرایش نشود
-```
 
 ## 📄 مجوز
 
