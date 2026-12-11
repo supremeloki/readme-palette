@@ -86,7 +86,7 @@ Eleven tests: the repository passes all checks; a stale count, a reordered headi
 
 ## ⭐ Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=supremeloki/readme-palette&type=Date)](https://star-history.com/#supremeloki/readme-palette&Date)
+<a href="https://star-history.com/#supremeloki/readme-palette&Date"><img src="https://api.star-history.com/svg?repos=supremeloki/readme-palette&type=Date" width="820" alt="Star history chart" /></a>
 
 The chart is drawn by [star-history.com](https://star-history.com) from the repository itself, so it stays empty until the first star arrives. Nothing in this file counts stars; the service reads them when the page is opened.
 

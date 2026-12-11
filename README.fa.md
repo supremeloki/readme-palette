@@ -86,7 +86,7 @@ python -m unittest discover -s tests -t tests
 
 ## ⭐ تاریخچهٔ ستاره
 
-[![Star History Chart](https://api.star-history.com/svg?repos=supremeloki/readme-palette&type=Date)](https://star-history.com/#supremeloki/readme-palette&Date)
+<a href="https://star-history.com/#supremeloki/readme-palette&Date"><img src="https://api.star-history.com/svg?repos=supremeloki/readme-palette&type=Date" width="820" alt="Star history chart" /></a>
 
 نمودار را [star-history.com](https://star-history.com) از خود مخزن می‌کشد، پس تا اولین ستاره خط صاف می‌ماند. هیچ‌جای این فایل ستاره نمی‌شمارد؛ سرویس موقع باز شدن صفحه آن‌ها را می‌خواند.
 
