@@ -1,0 +1,139 @@
+"""Hold the palette to itself.
+
+Every rule gets one test that must fail, plus two that keep the generated
+banner and the scaffold honest.
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "palette"))
+
+import brand  # noqa: E402
+from contract import Contract  # noqa: E402
+
+FILES = (
+    "VERSION",
+    "README.md",
+    "README.fa.md",
+    "palette/tokens.json",
+    "palette/project.json",
+    "tests/test_palette.py",
+    "docs/brand/banner.svg",
+    "docs/brand/social.svg",
+)
+
+
+def copied(folder: str) -> Path:
+    copy = Path(folder)
+    for name in FILES:
+        (copy / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / name, copy / name)
+    return copy
+
+
+class ContractTests(unittest.TestCase):
+    def test_the_repository_passes_every_rule(self):
+        self.assertEqual(Contract(root=ROOT).problems(), [])
+
+    def test_a_stale_count_is_reported(self):
+        actual = Contract(root=ROOT).counted()
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            row = next(line for line in page.splitlines() if line.startswith("| Tests |"))
+            (copy / "README.md").write_text(page.replace(row, f"| Tests | {actual + 1} tests, all passing |"), encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any(f"Status row says {actual + 1}" in problem for problem in problems), problems)
+
+    def test_a_reordered_heading_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page.replace("## Tests", "## Tests, moved").replace("## Status", "## State", 1), encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("headings do not follow" in problem for problem in problems), problems)
+
+    def test_a_diverging_shell_block_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.fa.md").read_text(encoding="utf-8")
+            (copy / "README.fa.md").write_text(page.replace("discover -s tests -t tests", "discover"), encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("shell block differs" in problem for problem in problems), problems)
+
+    def test_a_missing_link_target_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page + "\nSee [the old table](docs/table.md).\n", encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("docs/table.md" in problem for problem in problems), problems)
+
+    def test_a_dead_commit_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            subprocess.run(["git", "init", "-q"], cwd=copy, check=True)
+            subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "one"],
+                cwd=copy,
+                check=True,
+            )
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page + "\nPinned at `deadbee`.\n", encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("deadbee" in problem for problem in problems), problems)
+
+    def test_a_banned_word_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page + "\nA powerful format.\n", encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("banned word" in problem for problem in problems), problems)
+
+
+class AssetTests(unittest.TestCase):
+    def test_the_committed_banner_matches_the_tokens(self):
+        tokens, project = brand.load(ROOT)
+        self.assertEqual(
+            (ROOT / "docs/brand/banner.svg").read_text(encoding="utf-8"),
+            brand.banner_svg(ROOT, tokens, project),
+        )
+        self.assertEqual(
+            (ROOT / "docs/brand/social.svg").read_text(encoding="utf-8"),
+            brand.social_svg(ROOT, tokens, project),
+        )
+
+    def test_scaffold_writes_a_repository_that_passes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "demo"
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "palette/scaffold.py"),
+                    "--target", str(target),
+                    "--name", "demo",
+                    "--lead", "Demo",
+                    "--accent", "Repo",
+                    "--tagline-fa", "یک خط برای بنر",
+                    "--definition-en", "One sentence about the demo.",
+                    "--definition-fa", "یک جمله دربارهٔ نمونه.",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(Contract(root=target).problems(), [])
+            self.assertTrue((target / "docs/brand/banner.svg").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

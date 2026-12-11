@@ -1,0 +1,149 @@
+"""Hold a README pair to the repository it describes.
+
+Nothing here knows what the project does. It is given a folder, the token file
+that lists the sections, and the two page names; it returns a list of problems.
+A test that expects an empty list is the whole enforcement.
+
+    contract = Contract(root=Path("."))
+    self.assertEqual(contract.problems(), [])
+
+The rules are the ones that kept rotting by hand: a version number that drifted
+from VERSION, a test count that outlived the tests, two languages whose headings
+fell out of order, shell blocks that diverged, prose that links to a file or a
+commit that no longer exists, and marketing words that say nothing.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import re
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+DIGITS_FA = "۰۱۲۳۴۵۶۷۸۹"
+SHA = re.compile(r"`([0-9a-f]{7,40})`")
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+CODE = re.compile(r"```.*?```", flags=re.DOTALL)
+
+
+def latin(markup: str) -> str:
+    """Persian digits back to ASCII, so one regex reads both pages."""
+    return markup.translate(str.maketrans(DIGITS_FA, "0123456789"))
+
+
+def fenced(markup: str) -> list[tuple[str, str]]:
+    return [(info, body.strip()) for info, body in re.findall(r"```(\w*)\n(.*?)```", markup, flags=re.DOTALL)]
+
+
+@dataclass(frozen=True)
+class Contract:
+    root: Path
+    readme: str = "README.md"
+    mirror: str = "README.fa.md"
+    tokens: str = "palette/tokens.json"
+    version_file: str = "VERSION"
+    tests_glob: str = "tests/test_*.py"
+    count_label_en: str = "Tests"
+    count_label_fa: str = "تست"
+    banned_extra: tuple[str, ...] = field(default_factory=tuple)
+
+    # -- reading ---------------------------------------------------------
+    def text(self, name: str) -> str:
+        return (self.root / name).read_text(encoding="utf-8")
+
+    def payload(self) -> dict[str, object]:
+        return json.loads(self.text(self.tokens))
+
+    def sections(self) -> list[dict[str, str]]:
+        return list(self.payload()["sections"])  # type: ignore[arg-type]
+
+    def headings(self, name: str) -> list[str]:
+        return re.findall(r"^## (.+)$", self.text(name), flags=re.MULTILINE)
+
+    def version(self) -> str:
+        return (self.root / self.version_file).read_text(encoding="utf-8").strip()
+
+    def counted(self) -> int:
+        """Only test methods of a TestCase count.
+
+        A module-level helper whose name starts with `test` is not a test, and
+        counting it makes the README wrong by one.
+        """
+        total = 0
+        for path in sorted(self.root.glob(self.tests_glob)):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.ClassDef):
+                    continue
+                if not any("TestCase" in ast.unparse(base) for base in node.bases):
+                    continue
+                total += sum(
+                    1
+                    for child in node.body
+                    if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) and child.name.startswith("test")
+                )
+        return total
+
+    def status_row(self, name: str, label: str, unit: str) -> str | None:
+        """The value cell of the first Status row with this label."""
+        pattern = rf"\|\s*{re.escape(label)}\s*\|\s*(\d+)\s*{re.escape(unit)}"
+        found = re.search(pattern, latin(self.text(name)))
+        return found.group(1) if found else None
+
+    def bash_blocks(self, name: str) -> list[str]:
+        return [body for info, body in fenced(self.text(name)) if info == "bash"]
+
+    # -- rules -----------------------------------------------------------
+    def problems(self) -> list[str]:
+        found: list[str] = []
+        version = self.version()
+        if f"`{version}`" not in self.text(self.readme) or version not in latin(self.text(self.mirror)):
+            found.append(f"version {version} is not on both pages")
+
+        sections = self.sections()
+        if self.headings(self.readme) != [section["en"] for section in sections]:
+            found.append("README.md headings do not follow the token order")
+        if self.headings(self.mirror) != [section["fa"] for section in sections]:
+            found.append("README.fa.md headings do not follow the token order")
+
+        if self.bash_blocks(self.readme) != self.bash_blocks(self.mirror):
+            found.append("a shell block differs between the two languages")
+
+        count = str(self.counted())
+        for name, label, unit in (
+            (self.readme, self.count_label_en, "tests"),
+            (self.mirror, self.count_label_fa, "تست"),
+        ):
+            stated = self.status_row(name, label, unit)
+            if stated is None:
+                found.append(f"{name}: no Status row for the test count")
+            elif stated != count:
+                found.append(f"{name}: Status row says {stated} tests, the tree has {count}")
+
+        banned = [str(word) for word in self.payload().get("banned", [])] + list(self.banned_extra)
+        prose = {name: CODE.sub("", self.text(name)).lower() for name in (self.readme, self.mirror)}
+        for word in banned:
+            for name, body in prose.items():
+                if word.lower() in body:
+                    found.append(f"{name}: banned word {word!r}")
+
+        for name in (self.readme, self.mirror):
+            for target in LINK.findall(self.text(name)):
+                if target.startswith(("http", "mailto:", "#")):
+                    continue
+                if not (self.root / target.split("#")[0]).exists():
+                    found.append(f"{name}: link target {target} is missing")
+
+            if not (self.root / ".git").exists():
+                continue
+            for line_number, line in enumerate(self.text(name).splitlines(), 1):
+                for sha in SHA.findall(line):
+                    done = subprocess.run(
+                        ["git", "-C", str(self.root), "cat-file", "-e", f"{sha}^{{commit}}"],
+                        capture_output=True,
+                    )
+                    if done.returncode != 0:
+                        found.append(f"{name}:{line_number}: commit {sha} does not exist")
+        return found
