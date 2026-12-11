@@ -25,9 +25,12 @@ FILES = (
     "README.fa.md",
     "palette/tokens.json",
     "palette/project.json",
+    "palette/brand.py",
+    "palette/contract.py",
     "tests/test_palette.py",
     "docs/brand/banner.svg",
     "docs/brand/social.svg",
+    "docs/brand/hero.jpg",
 )
 
 
@@ -48,7 +51,7 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)
             page = (copy / "README.md").read_text(encoding="utf-8")
-            row = next(line for line in page.splitlines() if line.startswith("| Tests |"))
+            row = next(line for line in page.splitlines() if " Tests |" in line)
             (copy / "README.md").write_text(page.replace(row, f"| Tests | {actual + 1} tests, all passing |"), encoding="utf-8")
             problems = Contract(root=copy).problems()
         self.assertTrue(any(f"Status row says {actual + 1}" in problem for problem in problems), problems)
@@ -57,7 +60,8 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)
             page = (copy / "README.md").read_text(encoding="utf-8")
-            (copy / "README.md").write_text(page.replace("## Tests", "## Tests, moved").replace("## Status", "## State", 1), encoding="utf-8")
+            first = page.index("\n## ")
+            (copy / "README.md").write_text(page[:first] + "\n## State" + page[page.index("\n", first + 1):], encoding="utf-8")
             problems = Contract(root=copy).problems()
         self.assertTrue(any("headings do not follow" in problem for problem in problems), problems)
 
@@ -98,6 +102,23 @@ class ContractTests(unittest.TestCase):
             (copy / "README.md").write_text(page + "\nA powerful format.\n", encoding="utf-8")
             problems = Contract(root=copy).problems()
         self.assertTrue(any("banned word" in problem for problem in problems), problems)
+
+    def test_a_wrong_badge_is_reported(self):
+        actual = Contract(root=ROOT).counted()
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page.replace(f"badge/tests-{actual}-", f"badge/tests-{actual + 7}-"), encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("badge says" in problem for problem in problems), problems)
+
+    def test_a_missing_image_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page + '\n<img src="docs/brand/ghost.png">\n', encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("ghost.png" in problem for problem in problems), problems)
 
 
 class AssetTests(unittest.TestCase):

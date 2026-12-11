@@ -25,6 +25,8 @@ from pathlib import Path
 DIGITS_FA = "۰۱۲۳۴۵۶۷۸۹"
 SHA = re.compile(r"`([0-9a-f]{7,40})`")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+SRC = re.compile(r'(?:src|href)="([^"]+)"')
+BADGE = re.compile(r"img\.shields\.io/badge/tests-(\d+)")
 CODE = re.compile(r"```.*?```", flags=re.DOTALL)
 
 
@@ -87,8 +89,12 @@ class Contract:
         return total
 
     def status_row(self, name: str, label: str, unit: str) -> str | None:
-        """The value cell of the first Status row with this label."""
-        pattern = rf"\|\s*{re.escape(label)}\s*\|\s*(\d+)\s*{re.escape(unit)}"
+        """The value cell of the first Status row with this label.
+
+        A leading emoji is allowed, because the palette puts one in front of
+        every label; the label itself must still be there.
+        """
+        pattern = rf"\|\s*[^|\n]*?{re.escape(label)}\s*\|\s*(\d+)\s*{re.escape(unit)}"
         found = re.search(pattern, latin(self.text(name)))
         return found.group(1) if found else None
 
@@ -130,11 +136,18 @@ class Contract:
                     found.append(f"{name}: banned word {word!r}")
 
         for name in (self.readme, self.mirror):
-            for target in LINK.findall(self.text(name)):
-                if target.startswith(("http", "mailto:", "#")):
+            body = self.text(name)
+            for badge_count in BADGE.findall(body):
+                if badge_count != count:
+                    found.append(f"{name}: badge says {badge_count} tests, the tree has {count}")
+
+            targets = LINK.findall(body) + SRC.findall(body)
+            for target in targets:
+                clean = target.split("#")[0].split("?")[0]
+                if clean.startswith(("http", "mailto:", "data:")) or not clean:
                     continue
-                if not (self.root / target.split("#")[0]).exists():
-                    found.append(f"{name}: link target {target} is missing")
+                if not (self.root / clean).exists():
+                    found.append(f"{name}: link target {clean} is missing")
 
             if not (self.root / ".git").exists():
                 continue
