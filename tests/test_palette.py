@@ -168,6 +168,12 @@ class AssetTests(unittest.TestCase):
             (ROOT / "docs/brand/social.svg").read_text(encoding="utf-8"),
             brand.social_svg(ROOT, tokens, project),
         )
+        site = subprocess.run(
+            [sys.executable, str(ROOT / "palette/site.py"), "--check"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(site.returncode, 0, site.stdout + site.stderr)
 
     def test_scaffold_writes_a_repository_that_passes(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -259,6 +265,34 @@ class AssetTests(unittest.TestCase):
             page = (target / "README.md").read_text(encoding="utf-8")
             self.assertIn("badge/docs-online", page)
             self.assertIn("🌐 **Docs** — [demo.readthedocs.io](https://demo.readthedocs.io)", page)
+            self.assertEqual(Contract(root=target).problems(), [])
+
+    def test_scaffold_recuts_the_display_faces_for_new_words(self):
+        try:
+            from fontTools.ttLib import TTFont
+        except ImportError:
+            self.skipTest("fonttools is needed to re-cut the faces")
+        tagline = "خط تازه برای بنر"
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "demo"
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "palette/scaffold.py"),
+                    "--target", str(target),
+                    "--name", "demo",
+                    "--lead", "Demo",
+                    "--accent", "Repo",
+                    "--tagline-fa", tagline,
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn("re-cut", done.stdout)
+            cmap = TTFont(target / "palette/fonts/fa-display.woff2").getBestCmap()
+            missing = [character for character in tagline if character.strip() and ord(character) not in cmap]
+            self.assertEqual(missing, [])
             self.assertEqual(Contract(root=target).problems(), [])
 
     def test_scaffold_swaps_the_placeholder_for_the_project_picture(self):

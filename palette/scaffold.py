@@ -21,6 +21,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -35,8 +36,11 @@ COPIES = {
     "palette/contract.py": "palette/contract.py",
     "palette/brand.py": "palette/brand.py",
     "palette/tokens.json": "palette/tokens.json",
+    "palette/fonts/Anton-Regular.woff2": "palette/fonts/Anton-Regular.woff2",
+    "palette/fonts/Vazirmatn-Black.ttf": "palette/fonts/Vazirmatn-Black.ttf",
     "palette/fonts/latin-display.woff2": "palette/fonts/latin-display.woff2",
     "palette/fonts/fa-display.woff2": "palette/fonts/fa-display.woff2",
+    "palette/tools/make_fonts.py": "palette/tools/make_fonts.py",
     "tests/test_readme.py": "template/tests/test_readme.py",
     "docs/brand/hero.jpg": "docs/brand/hero.jpg",
     "docs/brand/about.svg": "template/assets/about-placeholder.svg",
@@ -112,6 +116,20 @@ def main(argv: list[str] | None = None) -> int:
     (target / "palette" / "project.json").write_text(
         json.dumps(project, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
+
+    cut = subprocess.run(
+        [sys.executable, str(target / "palette" / "tools" / "make_fonts.py")],
+        cwd=target,
+        capture_output=True,
+        text=True,
+    )
+    if cut.returncode == 0:
+        print("  display faces re-cut for this project's words")
+    else:
+        missing = "No module named" in cut.stderr or "ModuleNotFoundError" in cut.stderr
+        reason = "fonttools is not installed" if missing else "the cut failed"
+        print(f"  note: {reason}, so the faces still carry the palette's words;")
+        print("        run palette/tools/make_fonts.py after a tagline change")
 
     from contract import Contract  # noqa: E402  (after the kit is in place)
 

@@ -9,7 +9,7 @@
 **هر عدد باید از فایل بیاید** · *One README format for every repository.*
 
 [![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0)
-![tests](https://img.shields.io/badge/tests-19-23D4D4?style=flat-square)
+![tests](https://img.shields.io/badge/tests-20-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-8C9B9F?style=flat-square)
@@ -26,14 +26,14 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | | | |
 |---|---|---|
 | 📦 Version | `1.0.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.0.0-23D4D4?style=flat-square) |
-| 🧪 Tests | 19 tests, all passing | ![t](https://img.shields.io/badge/tests-19%20green-23D4D4?style=flat-square) |
+| 🧪 Tests | 20 tests, all passing | ![t](https://img.shields.io/badge/tests-20%20green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `VERSION` file and a `tests/` folder | no network, no account, no database |
 
-🌐 **Live** — [example.com](https://example.com) · a site of its own, checked by hand
+🌐 **Live** — [supremeloki.github.io/readme-palette](https://supremeloki.github.io/readme-palette/) · the kit's own showcase page, rendered from these tokens
 
-*Sample line: this repository has no site of its own, so `example.com` stands in for the real link. Every project that passes `--live` gets this line in this place.*
+*The line belongs to the format: a project that passes `--live` puts its own address here, and this repository points at the page above.*
 
 📌 What is not claimed here: it does not write your prose, choose your sections for you, or prove that a number you typed is true. It compares the page with the tree and names the line that disagrees. The numbers still come from you.
 
@@ -53,7 +53,7 @@ That refusal was the first bug this repository found in its own earlier draft: a
 
 The kit is measured against three existing README projects in [`docs/PRIOR-ART.md`](docs/PRIOR-ART.md): a specification, a visual template and a generator, none of which checks a page after it has been written.
 
-🎞 The banner is drawn, not photographed: the circuit dashes keep walking, the glow breathes and a soft scan crosses the field, all as SMIL inside the SVG, so it moves even when GitHub serves it as a plain image. The two faces are subset to the glyphs it draws (6 KB and 4 KB) and embedded as data URIs, so the type is the same on a machine that has neither font.
+🎞 The banner is drawn, not photographed: the circuit dashes keep walking, the glow breathes and a soft scan crosses the field, all as SMIL inside the SVG, so it moves even when GitHub serves it as a plain image. The two faces are subset to the glyphs it draws (6 KB and 8 KB) and embedded as data URIs, so the type is the same on a machine that has neither font.
 
 ## ⚙ How it works
 
@@ -106,7 +106,7 @@ python -m unittest discover -s tests -t tests
 python -m unittest discover -s tests -t tests
 ```
 
-🧪 Nineteen tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force`; and both pages must carry the version badge that `VERSION` names.
+🧪 Twenty tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names.
 
 ## ⭐ Star history
 
