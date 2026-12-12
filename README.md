@@ -65,7 +65,7 @@ The order is fixed: tokens, then assets, then prose, then the contract. Editing 
 | 2️⃣ | `palette/project.json` | wordmark, tagline, definition, emblem mode (`monogram`, `image`, `none`) |
 | 3️⃣ | `palette/brand.py` | renders `docs/brand/banner.svg` and `docs/brand/social.svg` from the two files |
 | 4️⃣ | `README.md`, `README.fa.md` | the prose, the status table, the badge row, the shell blocks, the project's own picture and site |
-| 5️⃣ | `palette/contract.py` | fourteen checks; the test must see an empty list |
+| 5️⃣ | `palette/contract.py` | reads both pages and the tree; any disagreement is a problem, and the test must see none |
 
 🖼 Each repository puts its own picture in 🧭 What it is. The kit ships a placeholder and one flag to replace it:
 

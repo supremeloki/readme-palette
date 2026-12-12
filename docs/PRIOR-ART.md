@@ -16,7 +16,7 @@ being asserted in the air.
    disagreements: version, test count, heading order, shell blocks, the site
    line, assets, links, badges, the license badge and dead commit references.
    The test that expects an empty list is the enforcement, and it runs in CI on
-   three Python versions.
+   four Python versions.
 2. A **bilingual pair** where the heading order, the shell blocks and the site
    line are compared, not trusted.
 3. A **scaffold** that stamps the whole set into an empty repository with one

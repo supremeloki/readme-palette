@@ -1,5 +1,6 @@
 {
   "name": "readme-palette",
+  "home": "https://github.com/supremeloki/readme-palette",
   "wordmark": { "lead": "Readme", "accent": "Palette" },
   "emblem": { "mode": "monogram" },
   "voice": {
