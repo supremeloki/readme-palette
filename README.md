@@ -30,6 +30,10 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `VERSION` file and a `tests/` folder | no network, no account, no database |
 
+🌐 **Live** — [example.com](https://example.com) · a site of its own, checked by hand
+
+*Sample line: this repository has no site of its own, so `example.com` stands in for the real link. Every project that passes `--live` gets this line in this place.*
+
 📌 What is not claimed here: it does not write your prose, choose your sections for you, or prove that a number you typed is true. It compares the page with the tree and names the line that disagrees. The numbers still come from you.
 
 ## 🧭 What it is
