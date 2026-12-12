@@ -84,6 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--definition-fa", default="")
     parser.add_argument("--version", default="0.1.0")
     parser.add_argument("--about", help="the project's own picture for 'What it is'")
+    parser.add_argument("--home", default="", help="repository URL for the showcase page footer")
     parser.add_argument("--live", help="the project's own site, such as a Vercel URL")
     parser.add_argument("--live-label", default="live", help="what the site is: live, demo, docs")
     parser.add_argument("--force", action="store_true")
@@ -113,6 +114,8 @@ def main(argv: list[str] | None = None) -> int:
             "maker": {"lead": "Cooked Up By", "name": "MK18.Dev"},
         },
     }
+    if args.home.strip():
+        project["home"] = args.home.strip()
     (target / "palette" / "project.json").write_text(
         json.dumps(project, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )

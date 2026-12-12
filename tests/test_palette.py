@@ -169,7 +169,7 @@ class AssetTests(unittest.TestCase):
             brand.social_svg(ROOT, tokens, project),
         )
         site = subprocess.run(
-            [sys.executable, str(ROOT / "palette/site.py"), "--check"],
+            [sys.executable, str(ROOT / "palette/brand.py"), "--site-check"],
             capture_output=True,
             text=True,
         )
