@@ -124,6 +124,15 @@ class ContractTests(unittest.TestCase):
             problems = Contract(root=copy).problems()
         self.assertTrue(any("badge says" in problem for problem in problems), problems)
 
+    def test_a_wrong_version_badge_is_reported(self):
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page.replace(f"badge/version-{version}-", "badge/version-9.9.9-"), encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("version badge says 9.9.9" in problem for problem in problems), problems)
+
     def test_a_missing_image_is_reported(self):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)

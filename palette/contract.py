@@ -27,6 +27,7 @@ SHA = re.compile(r"`([0-9a-f]{7,40})`")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SRC = re.compile(r'(?:src|href)="([^"]+)"')
 BADGE = re.compile(r"img\.shields\.io/badge/tests-(\d+)")
+VERSION_BADGE = re.compile(r"img\.shields\.io/badge/version-([0-9A-Za-z.%]+?)-(?:[0-9A-Fa-f]{3,8}|[a-z]+)\?")
 LICENSE_BADGE = re.compile(r"img\.shields\.io/badge/license-([A-Za-z0-9._%-]+)")
 SITE = re.compile(r"^🌐 \*\*[^*]+\*\*.+\]\((https?://[^)\s]+)\)", flags=re.MULTILINE)
 CODE = re.compile(r"```.*?```", flags=re.DOTALL)
@@ -167,6 +168,10 @@ class Contract:
                 badge.startswith(licence) or licence.startswith(badge) for badge in declared
             ):
                 found.append(f"{name}: license badge {declared[0]} does not match LICENSE ({licence})")
+
+            for badge_version in VERSION_BADGE.findall(body):
+                if badge_version != version:
+                    found.append(f"{name}: version badge says {badge_version}, VERSION says {version}")
 
             targets = LINK.findall(body) + SRC.findall(body)
             for target in targets:
