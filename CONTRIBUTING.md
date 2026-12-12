@@ -29,8 +29,9 @@ expected to fail on a near miss.
 2. Add the same headings to `README.md` and `README.fa.md`, in that order.
 3. Keep the shell blocks identical between the two pages. The Persian page may
    explain them in Persian; it may not run different commands.
-4. Run the suite. `tests/test_tokens.py` will name the section that is not in the
-   fixed order, and the contract will name the page whose headings fell out.
+4. Run the suite. `tests/test_tokens.py` asserts the eight section ids in order, so
+   extend that tuple in the same commit; the contract then names the page whose
+   headings fell out of line.
 
 ## Changing the look
 
