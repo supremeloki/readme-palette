@@ -61,6 +61,10 @@ class Contract:
     def sections(self) -> list[dict[str, str]]:
         return list(self.payload()["sections"])  # type: ignore[arg-type]
 
+    def assets(self) -> dict[str, str]:
+        """The files the tokens promise: banner, link card, the project's picture, the strip."""
+        return {str(name): str(path) for name, path in dict(self.payload().get("assets", {})).items()}
+
     def headings(self, name: str) -> list[str]:
         return re.findall(r"^## (.+)$", self.text(name), flags=re.MULTILINE)
 
@@ -116,6 +120,10 @@ class Contract:
 
         if self.bash_blocks(self.readme) != self.bash_blocks(self.mirror):
             found.append("a shell block differs between the two languages")
+
+        for name, path in self.assets().items():
+            if not (self.root / path).exists():
+                found.append(f"tokens: the {name} asset {path} is missing")
 
         count = str(self.counted())
         for name, label, unit in (

@@ -6,6 +6,7 @@ banner and the scaffold honest.
 
 from __future__ import annotations
 
+import base64
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,7 @@ FILES = (
     "docs/brand/banner.svg",
     "docs/brand/social.svg",
     "docs/brand/hero.jpg",
+    "docs/brand/about.jpg",
 )
 
 
@@ -120,6 +122,13 @@ class ContractTests(unittest.TestCase):
             problems = Contract(root=copy).problems()
         self.assertTrue(any("ghost.png" in problem for problem in problems), problems)
 
+    def test_a_missing_token_asset_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            (copy / "docs/brand/about.jpg").unlink()
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("about.jpg" in problem for problem in problems), problems)
+
 
 class AssetTests(unittest.TestCase):
     def test_the_committed_banner_matches_the_tokens(self):
@@ -154,6 +163,35 @@ class AssetTests(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertEqual(Contract(root=target).problems(), [])
             self.assertTrue((target / "docs/brand/banner.svg").exists())
+
+    def test_scaffold_swaps_the_placeholder_for_the_project_picture(self):
+        one_pixel = base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            picture = base / "shot.png"
+            picture.write_bytes(one_pixel)
+            target = base / "demo"
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "palette/scaffold.py"),
+                    "--target", str(target),
+                    "--name", "demo",
+                    "--lead", "Demo",
+                    "--accent", "Repo",
+                    "--about", str(picture),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(Contract(root=target).problems(), [])
+            tokens = (target / "palette/tokens.json").read_text(encoding="utf-8")
+            self.assertIn('"docs/brand/about.png"', tokens)
+            self.assertIn("docs/brand/about.png", (target / "README.md").read_text(encoding="utf-8"))
+            self.assertFalse((target / "docs/brand/about.svg").exists())
 
 
 if __name__ == "__main__":
