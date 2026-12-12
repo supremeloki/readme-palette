@@ -41,7 +41,7 @@ COPIES = {
     "palette/fonts/latin-display.woff2": "palette/fonts/latin-display.woff2",
     "palette/fonts/fa-display.woff2": "palette/fonts/fa-display.woff2",
     "palette/tools/make_fonts.py": "palette/tools/make_fonts.py",
-    "tests/test_readme.py": "template/tests/test_readme.py",
+    "tests/test_readme.py": "tests/test_readme.py",
     "docs/brand/hero.jpg": "docs/brand/hero.jpg",
     "docs/brand/about.svg": "template/assets/about-placeholder.svg",
 }
@@ -65,7 +65,9 @@ def retarget_about(target: Path, picture: str) -> None:
     """
     path = target / "palette" / "tokens.json"
     text = path.read_text(encoding="utf-8")
-    updated, changes = re.subn(r'("about"\s*:\s*")[^"]*(")', lambda found: found.group(1) + picture + found.group(2), text, count=1)
+    updated, changes = re.subn(
+        r'("about"\s*:\s*")[^"]*(")', lambda found: found.group(1) + picture + found.group(2), text, count=1
+    )
     if not changes:
         raise SystemExit("palette/tokens.json has no about entry to retarget")
     path.write_text(updated, encoding="utf-8", newline="\n")

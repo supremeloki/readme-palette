@@ -2,6 +2,9 @@
 
 The first holds the pages to the tree. The second proves the first one can
 actually fail, so a green run means something.
+
+This is the file the scaffold copies into a target repository: it must run
+there unchanged, which is why it resolves the palette from its own folder.
 """
 
 from __future__ import annotations
@@ -24,17 +27,19 @@ class ReadmeTests(unittest.TestCase):
         self.assertEqual(Contract(root=ROOT).problems(), [])
 
     def test_a_stale_count_is_reported(self):
-        actual = Contract(root=ROOT).counted()
+        # The copy carries only what the rule needs, so it stays fast; its own
+        # tree holds this one test file, and the count below is read from it.
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder)
             for name in ("VERSION", "palette/tokens.json", "README.fa.md", "tests/test_readme.py"):
                 (copy / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / name, copy / name)
             page = (ROOT / "README.md").read_text(encoding="utf-8")
-            wrong = re.sub(r"(\|\s*Tests\s*\|\s*)\d+", rf"\g<1>{actual + 1}", page)
+            actual = Contract(root=copy).counted()
+            wrong = re.sub(r"(\|\s*[^|\n]*Tests\s*\|\s*)\d+", rf"\g<1>{actual + 1}", page)
             (copy / "README.md").write_text(wrong, encoding="utf-8")
             problems = Contract(root=copy).problems()
-        self.assertTrue(any(f"Status row says {actual + 1}" in problem for problem in problems), problems)
+        self.assertTrue(any(f"Status row says {actual + 1} tests" in problem for problem in problems), problems)
 
 
 if __name__ == "__main__":

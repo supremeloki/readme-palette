@@ -1,0 +1,55 @@
+name: Bug report
+description: A rule that did not fire, a rule that fired wrongly, or a broken command.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A failing contract output is the most useful part:
+        it names the page and the line that disagreed.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command you ran and what it printed. Paste the contract output if you have it.
+      placeholder: |
+        python -m unittest discover -s tests -t tests
+        FAIL: test_the_repository_passes_every_rule
+        README.md: Status row says 20 tests, the tree has 21
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The value in VERSION, or the release tag you copied.
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: python
+    attributes:
+      label: Python
+      options:
+        - "3.13"
+        - "3.12"
+        - "3.11"
+        - "3.10"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options:
+        - Linux
+        - macOS
+        - Windows
+    validations:
+      required: true

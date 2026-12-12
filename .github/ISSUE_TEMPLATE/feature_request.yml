@@ -1,0 +1,26 @@
+name: Feature request
+description: A rule, a section or a flag the format should carry.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The page that still rots
+      description: What drifts in your repositories today, and what the contract misses?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What the rule should read
+      description: The files it compares, the message it prints, and the one-line test that must fail first.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This keeps the kit dependency-free
+        - label: This keeps both pages in the same shape
+        - label: This can be checked without the network

@@ -15,10 +15,12 @@ commit that no longer exists, and marketing words that say nothing.
 
 from __future__ import annotations
 
+import argparse
 import ast
 import json
 import re
 import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -192,3 +194,35 @@ class Contract:
                     if done.returncode != 0:
                         found.append(f"{name}:{line_number}: commit {sha} does not exist")
         return found
+
+
+def main(argv: list[str] | None = None) -> int:  # pragma: no cover  (tests/test_contract_cli.py runs it)
+    """Check one repository from the command line.
+
+    The test suite is the gate; this is the same answer without a test runner,
+    so a repository can wire it into CI, a pre-commit hook or a release script.
+
+        python palette/contract.py --root ../repo
+    """
+    parser = argparse.ArgumentParser(description="Compare a README pair with the repository it describes.")
+    parser.add_argument("--root", default=".", help="repository that holds the two pages and VERSION")
+    args = parser.parse_args(argv)
+
+    contract = Contract(root=Path(args.root).resolve())
+    try:
+        problems = contract.problems()
+    except FileNotFoundError as missing:
+        print(f"missing {missing.filename}", file=sys.stderr)
+        return 2
+
+    for problem in problems:
+        print(f"  {problem}")
+    if problems:
+        print(f"{len(problems)} problem(s): the page is behind the tree", file=sys.stderr)
+        return 1
+    print(f"OK: {contract.counted()} tests, version {contract.version()}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

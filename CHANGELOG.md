@@ -1,0 +1,56 @@
+# Changelog
+
+Every release is a tag, a release page and an entry here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the numbers follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). The top dated entry
+must equal `VERSION`, and the suite fails when it does not.
+
+## [Unreleased]
+
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- `python palette/contract.py --root ../repo`: the same checks as the suite with
+  an exit code, so a CI job, a pre-commit hook or a release script can gate on
+  it without a test runner.
+- `tests/test_readme.py` now lives in this repository and is the file the
+  scaffold copies, so the test that ships to every target runs here first.
+- A token-shape test: the four colours, the eight section ids in order, the font
+  stacks and the four asset paths are checked before the renderer needs them.
+- A changelog guard: the newest dated entry must equal `VERSION`, and `v1.0.0`
+  must stay listed.
+- Windows and macOS legs, a `ruff` lint job, a coverage report and a
+  `concurrency` cancel rule in the contract workflow.
+- `CONTRIBUTING.md`, `SECURITY.md`, issue forms, a pull request template,
+  Dependabot, `.gitattributes`, `.editorconfig` and `pyproject.toml`.
+
+### Changed
+
+- `VERSION` is 1.1.0 and the version badge on both pages points at this release.
+- The scaffold copies `tests/test_readme.py` from the kit root instead of from
+  `template/`, which had no `palette/` folder and could not run there.
+- The showcase page carries a description, Open Graph tags and a theme colour.
+
+### Fixed
+
+- The badge and the tree had drifted: `v1.0.0` was tagged five commits behind the
+  pages it described and had no release page. This release is tagged at the
+  commit the pages describe, and the release notes are these notes.
+
+## [1.0.0] - 2026-12-12
+
+### Added
+
+- One token file for colour, type, section order, emojis and banned words.
+- A deterministic banner and link card drawn as SVG with SMIL, no image assets.
+- A contract that compares both pages with the tree: version, test count,
+  heading order, shell blocks, links, badges, assets and commit references.
+- An eight-section format with a Persian mirror that shares the same shell blocks
+  and the same site line.
+- A scaffold that stamps all of it into another repository with one command.
+- GitHub Actions from Python 3.10 to 3.13 and an MIT licence.
+
+[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.1.0
+[1.0.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0
