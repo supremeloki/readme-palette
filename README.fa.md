@@ -13,6 +13,7 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-8C9B9F?style=flat-square)
+[![contract](https://github.com/supremeloki/readme-palette/actions/workflows/contract.yml/badge.svg)](https://github.com/supremeloki/readme-palette/actions/workflows/contract.yml)
 
 </div>
 
