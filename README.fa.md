@@ -8,7 +8,7 @@
 
 **هر عدد باید از فایل بیاید** · *One README format for every repository*
 
-[![version](https://img.shields.io/badge/version-1.1.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.1.0)
+[![version](https://img.shields.io/badge/version-1.1.1-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.1.1)
 ![tests](https://img.shields.io/badge/tests-26-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
@@ -25,7 +25,7 @@
 
 | | | |
 |---|---|---|
-| 📦 نسخه | `1.1.0`، همان مقدار [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.1.0-23D4D4?style=flat-square) |
+| 📦 نسخه | `1.1.1`، همان مقدار [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.1.1-23D4D4?style=flat-square) |
 | 🧪 تست | 26 تست، همه سبز | ![t](https://img.shields.io/badge/tests-26%20green-23D4D4?style=flat-square) |
 | 🐍 محیط | پایتون ۳٫۱۰ یا تازه‌تر، فقط کتابخانهٔ استاندارد | بدون وابستگی |
 | ⚡ نقطهٔ ورود | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | یک دستور |
@@ -117,7 +117,7 @@ python palette/contract.py --root .
 
 ## 📄 مجوز
 
-با مجوز MIT منتشر شده: [`LICENSE`](LICENSE) را ببین. حق نشر ۲۰۲۶، S. Mohammad Masoumi. تگ‌ها `v1.0.0` و `v1.1.0` هستند؛ بج نسخه به [انتشار جاری](https://github.com/supremeloki/readme-palette/releases) اشاره می‌کند، تغییرها در [`CHANGELOG.md`](CHANGELOG.md) فهرست شده‌اند، دستورهایی که هر پول‌ریکوئست باید پاس کند در [`CONTRIBUTING.md`](CONTRIBUTING.md) آمده و گزارش امنیتی به [`SECURITY.md`](SECURITY.md) می‌رود. فایل‌ها را کپی کن، سرفصل‌ها را عوض کن، قرارداد را نگه دار؛ تمام هدف همین است.
+با مجوز MIT منتشر شده: [`LICENSE`](LICENSE) را ببین. حق نشر ۲۰۲۶، S. Mohammad Masoumi. تگ‌ها `v1.0.0`، `v1.1.0` و `v1.1.1` هستند؛ بج نسخه به [انتشار جاری](https://github.com/supremeloki/readme-palette/releases) اشاره می‌کند، تغییرها در [`CHANGELOG.md`](CHANGELOG.md) فهرست شده‌اند، دستورهایی که هر پول‌ریکوئست باید پاس کند در [`CONTRIBUTING.md`](CONTRIBUTING.md) آمده و گزارش امنیتی به [`SECURITY.md`](SECURITY.md) می‌رود. فایل‌ها را کپی کن، سرفصل‌ها را عوض کن، قرارداد را نگه دار؛ تمام هدف همین است.
 
 <p align="center">
   <img src="docs/brand/hero.jpg" alt="نشان سازندهٔ MK18.Dev">

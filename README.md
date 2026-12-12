@@ -8,7 +8,7 @@
 
 *One README format for every repository* · **هر عدد باید از فایل بیاید**
 
-[![version](https://img.shields.io/badge/version-1.1.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.1.0)
+[![version](https://img.shields.io/badge/version-1.1.1-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.1.1)
 ![tests](https://img.shields.io/badge/tests-26-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
@@ -25,7 +25,7 @@ A README rots in one way: the page says a number the code stopped moving. This k
 
 | | | |
 |---|---|---|
-| 📦 Version | `1.1.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.1.0-23D4D4?style=flat-square) |
+| 📦 Version | `1.1.1`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.1.1-23D4D4?style=flat-square) |
 | 🧪 Tests | 26 tests, all passing | ![t](https://img.shields.io/badge/tests-26%20green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
@@ -117,7 +117,7 @@ The chart is drawn by [star-history.com](https://star-history.com) from the repo
 
 ## 📄 License
 
-Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Mohammad Masoumi. Tags are `v1.0.0` and `v1.1.0`; the version badge points at the current [release](https://github.com/supremeloki/readme-palette/releases), changes are listed in [`CHANGELOG.md`](CHANGELOG.md), the commands a pull request must pass are in [`CONTRIBUTING.md`](CONTRIBUTING.md), and a security report goes to [`SECURITY.md`](SECURITY.md). Copy the files, rename the sections, keep the contract; that is the whole point.
+Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Mohammad Masoumi. Tags are `v1.0.0`, `v1.1.0` and `v1.1.1`; the version badge points at the current [release](https://github.com/supremeloki/readme-palette/releases), changes are listed in [`CHANGELOG.md`](CHANGELOG.md), the commands a pull request must pass are in [`CONTRIBUTING.md`](CONTRIBUTING.md), and a security report goes to [`SECURITY.md`](SECURITY.md). Copy the files, rename the sections, keep the contract; that is the whole point.
 
 <p align="center">
   <img src="docs/brand/hero.jpg" alt="MK18.Dev maker mark">

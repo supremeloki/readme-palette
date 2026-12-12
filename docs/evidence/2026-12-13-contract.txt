@@ -1,14 +1,14 @@
-readme-palette 1.1.0 - contract run 2026-12-13
+readme-palette 1.1.1 - contract run 2026-12-13
 
 $ python -m unittest discover -s tests -t tests
 ..........................
 ----------------------------------------------------------------------
-Ran 26 tests in 12.175s
+Ran 26 tests in 13.037s
 
 OK
 
 $ python palette/contract.py --root .
-OK: 26 tests, version 1.1.0
+OK: 26 tests, version 1.1.1
 
 $ python -m ruff check .
 All checks passed!

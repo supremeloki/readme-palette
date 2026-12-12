@@ -7,6 +7,14 @@ must equal `VERSION`, and the suite fails when it does not.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-13
+
+### Fixed
+
+- The Python 3.10 job failed at the coverage step: coverage could not read
+  `pyproject.toml` without its `toml` extra on that version. The workflow now
+  installs `coverage[toml]`, and all six matrix legs pass.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
@@ -51,6 +59,7 @@ must equal `VERSION`, and the suite fails when it does not.
 - A scaffold that stamps all of it into another repository with one command.
 - GitHub Actions from Python 3.10 to 3.13 and an MIT licence.
 
-[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/supremeloki/readme-palette/releases/tag/v1.1.1
 [1.1.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.1.0
 [1.0.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0
