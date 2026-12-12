@@ -9,7 +9,7 @@
 **هر عدد باید از فایل بیاید** · *One README format for every repository.*
 
 [![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0)
-![tests](https://img.shields.io/badge/tests-18-23D4D4?style=flat-square)
+![tests](https://img.shields.io/badge/tests-19-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-8C9B9F?style=flat-square)
@@ -25,8 +25,8 @@
 
 | | | |
 |---|---|---|
-| 📦 نسخه | `1.0.0`، همان مقدار [`VERSION`](VERSION) | بج ۱٫۰٫۰ |
-| 🧪 تست | 18 تست، همه سبز | ![t](https://img.shields.io/badge/tests-18%20green-23D4D4?style=flat-square) |
+| 📦 نسخه | `1.0.0`، همان مقدار [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.0.0-23D4D4?style=flat-square) |
+| 🧪 تست | 19 تست، همه سبز | ![t](https://img.shields.io/badge/tests-19%20green-23D4D4?style=flat-square) |
 | 🐍 محیط | پایتون ۳٫۱۰ یا تازه‌تر، فقط کتابخانهٔ استاندارد | بدون وابستگی |
 | ⚡ نقطهٔ ورود | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | یک دستور |
 | 📥 ورودی | مخزنی با فایل `VERSION` و پوشهٔ `tests/` | بدون شبکه، بدون حساب، بدون پایگاه داده |
@@ -65,7 +65,7 @@
 | 2️⃣ | `palette/project.json` | نشان، شعار، تعریف، حالت نشان (`monogram`، `image`، `none`) |
 | 3️⃣ | `palette/brand.py` | بنر و کارت لینک را از همان دو فایل می‌سازد |
 | 4️⃣ | `README.md`، `README.fa.md` | متن، جدول وضعیت، ردیف بج، بلوک‌های شل، عکس و سایت خود پروژه |
-| 5️⃣ | `palette/contract.py` | سیزده بررسی؛ تست باید فهرست خالی ببیند |
+| 5️⃣ | `palette/contract.py` | چهارده بررسی؛ تست باید فهرست خالی ببیند |
 
 🖼 هر مخزن عکس خودش را در 🧭 این چیست می‌گذارد. کیت یک جانگهدار و یک سوئیچ برای عوض کردنش دارد:
 
@@ -106,7 +106,7 @@ python -m unittest discover -s tests -t tests
 python -m unittest discover -s tests -t tests
 ```
 
-🧪 هجده تست: مخزن همهٔ بررسی‌ها را پاس می‌کند؛ عدد کهنه، سرفصل جابه‌جا، بلوک شل متفاوت، لینک ناموجود، تصویر ناموجود، دارایی ناموجود، کامیت ناموجود، بج غلط، واژهٔ ممنوع، خط 🌐 که بین دو صفحه فرق کند و بج مجوزی که با فایل `LICENSE` نمی‌خواند هر کدام گزارش می‌شوند؛ بنرِ کامیت‌شده با خروجی توکن‌ها یکی است؛ اسکافولد مخزنی می‌سازد که از همان اولین اجرا پاس می‌شود؛ اسکافولد جانگهدار را با عکس پروژه عوض می‌کند و توکن را روی همان نگه می‌دارد؛ اسکافولد سایت خود پروژه را روی هر دو صفحه می‌گذارد، سایتی را که خود اپ نیست برچسب می‌زند، و صفحهٔ موجود را بدون `--force` جایگزین نمی‌کند.
+🧪 نوزده تست: مخزن همهٔ بررسی‌ها را پاس می‌کند؛ عدد کهنه، سرفصل جابه‌جا، بلوک شل متفاوت، لینک ناموجود، تصویر ناموجود، دارایی ناموجود، کامیت ناموجود، بج غلط، بج نسخهٔ غلط، واژهٔ ممنوع، خط 🌐 که بین دو صفحه فرق کند و بج مجوزی که با فایل `LICENSE` نمی‌خواند هر کدام گزارش می‌شوند؛ بنرِ کامیت‌شده با خروجی توکن‌ها یکی است؛ اسکافولد مخزنی می‌سازد که از همان اولین اجرا پاس می‌شود؛ اسکافولد جانگهدار را با عکس پروژه عوض می‌کند و توکن را روی همان نگه می‌دارد؛ اسکافولد سایت خود پروژه را روی هر دو صفحه می‌گذارد، سایتی را که خود اپ نیست برچسب می‌زند، صفحهٔ موجود را بدون `--force` جایگزین نمی‌کند؛ و بج نسخه روی هر دو صفحه باید همان باشد که `VERSION` می‌گوید.
 
 ## ⭐ تاریخچهٔ ستاره
 
