@@ -8,7 +8,7 @@ output is committed, so rendering the SVGs needs no font library at all.
     python palette/tools/make_fonts.py
     python palette/tools/make_fonts.py --root ../another-repo
 
-That needs `fonttools`; rendering the banner does not.
+That needs `fonttools` and `brotli`; rendering the banner does not.
 """
 
 from __future__ import annotations
@@ -51,6 +51,14 @@ def drawn_text(root: Path) -> tuple[str, str]:
     return latin + LATIN_ALWAYS, persian + PERSIAN_PUNCT
 
 
+def require_brotli() -> None:
+    """woff2 is brotli-compressed; fail with a line that names the package."""
+    try:
+        import brotli  # noqa: F401
+    except ImportError:
+        raise SystemExit("woff2 needs brotli: python -m pip install brotli") from None
+
+
 def subset(source: Path, output: Path, text: str) -> None:
     command = [
         sys.executable, "-m", "fontTools.subset", str(source),
@@ -71,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="repository that holds palette/ and VERSION")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
+    require_brotli()
     latin, persian = drawn_text(root)
     fonts = root / "palette" / "fonts"
     subset(fonts / "Anton-Regular.woff2", fonts / "latin-display.woff2", latin)

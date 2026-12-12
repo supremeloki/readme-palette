@@ -127,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
         print("  display faces re-cut for this project's words")
     else:
         missing = "No module named" in cut.stderr or "ModuleNotFoundError" in cut.stderr
-        reason = "fonttools is not installed" if missing else "the cut failed"
+        reason = "fonttools or brotli is not installed" if missing else "the cut failed"
         print(f"  note: {reason}, so the faces still carry the palette's words;")
         print("        run palette/tools/make_fonts.py after a tagline change")
 

@@ -18,4 +18,4 @@ in them. Changing a tagline means re-running the subset step:
 python palette/tools/make_fonts.py
 ```
 
-That needs `fonttools`; rendering the banner does not.
+That needs `fonttools` and `brotli`; rendering the banner does not.
