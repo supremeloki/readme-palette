@@ -25,7 +25,7 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | | | |
 |---|---|---|
 | 📦 Version | `1.0.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.0.0-23D4D4?style=flat-square) |
-| 🧪 Tests | 15 tests, all passing | ![t](https://img.shields.io/badge/tests-15-green-23D4D4?style=flat-square) |
+| 🧪 Tests | 15 tests, all passing | ![t](https://img.shields.io/badge/tests-15%20green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `VERSION` file and a `tests/` folder | no network, no account, no database |

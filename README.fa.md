@@ -25,7 +25,7 @@
 | | | |
 |---|---|---|
 | 📦 نسخه | `1.0.0`، همان مقدار [`VERSION`](VERSION) | بج ۱٫۰٫۰ |
-| 🧪 تست | 15 تست، همه سبز | ![t](https://img.shields.io/badge/tests-15-green-23D4D4?style=flat-square) |
+| 🧪 تست | 15 تست، همه سبز | ![t](https://img.shields.io/badge/tests-15%20green-23D4D4?style=flat-square) |
 | 🐍 محیط | پایتون ۳٫۱۰ یا تازه‌تر، فقط کتابخانهٔ استاندارد | بدون وابستگی |
 | ⚡ نقطهٔ ورود | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | یک دستور |
 | 📥 ورودی | مخزنی با فایل `VERSION` و پوشهٔ `tests/` | بدون شبکه، بدون حساب، بدون پایگاه داده |
