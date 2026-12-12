@@ -9,7 +9,7 @@
 **هر عدد باید از فایل بیاید** · *One README format for every repository.*
 
 [![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](VERSION)
-![tests](https://img.shields.io/badge/tests-13-23D4D4?style=flat-square)
+![tests](https://img.shields.io/badge/tests-15-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-none-8C9B9F?style=flat-square)
@@ -25,7 +25,7 @@
 | | | |
 |---|---|---|
 | 📦 نسخه | `1.0.0`، همان مقدار [`VERSION`](VERSION) | بج ۱٫۰٫۰ |
-| 🧪 تست | 13 تست، همه سبز | بج ۱۳ سبز |
+| 🧪 تست | 15 تست، همه سبز | ![t](https://img.shields.io/badge/tests-15-green-23D4D4?style=flat-square) |
 | 🐍 محیط | پایتون ۳٫۱۰ یا تازه‌تر، فقط کتابخانهٔ استاندارد | بدون وابستگی |
 | ⚡ نقطهٔ ورود | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | یک دستور |
 | 📥 ورودی | مخزنی با فایل `VERSION` و پوشهٔ `tests/` | بدون شبکه، بدون حساب، بدون پایگاه داده |
@@ -57,14 +57,22 @@
 | 1️⃣ | `palette/tokens.json` | پالت، فونت، نقش‌ها، نام سرفصل‌ها در دو زبان، واژه‌های ممنوع و جای هر دارایی |
 | 2️⃣ | `palette/project.json` | نشان، شعار، تعریف، حالت نشان (`monogram`، `image`، `none`) |
 | 3️⃣ | `palette/brand.py` | بنر و کارت لینک را از همان دو فایل می‌سازد |
-| 4️⃣ | `README.md`، `README.fa.md` | متن، جدول وضعیت، ردیف بج، بلوک‌های شل، عکس خود پروژه |
-| 5️⃣ | `palette/contract.py` | یازده بررسی؛ تست باید فهرست خالی ببیند |
+| 4️⃣ | `README.md`، `README.fa.md` | متن، جدول وضعیت، ردیف بج، بلوک‌های شل، عکس و سایت خود پروژه |
+| 5️⃣ | `palette/contract.py` | دوازده بررسی؛ تست باید فهرست خالی ببیند |
 
 🖼 هر مخزن عکس خودش را در 🧭 این چیست می‌گذارد. کیت یک جانگهدار و یک سوئیچ برای عوض کردنش دارد:
 
 ```bash
 python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po --about path/to/shot.jpg
 ```
+
+🌐 پروژه‌ای که سایت خودش را دارد هم همین شکل را نگه می‌دارد. یک سوئیچ لینک را در جای ثابت می‌گذارد — یک خط زیر جدول وضعیت و یک بج هم‌خوان — پس سرفصلی اضافه نمی‌شود و دو مخزن هنوز شبیه هم خوانده می‌شوند:
+
+```bash
+python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po --live https://repo.vercel.app
+```
+
+خط چنین چیزی می‌شود: `🌐 **Live** — [repo.vercel.app](https://repo.vercel.app)`. اگر سایت خود اپ نیست، `--live-label docs` یا `--live-label demo` بده. بدون `--live` نه خط می‌آید و نه بج.
 
 ## ⚡ شروع سریع
 
@@ -91,7 +99,7 @@ python -m unittest discover -s tests -t tests
 python -m unittest discover -s tests -t tests
 ```
 
-🧪 سیزده تست: مخزن همهٔ بررسی‌ها را پاس می‌کند؛ عدد کهنه، سرفصل جابه‌جا، بلوک شل متفاوت، لینک ناموجود، تصویر ناموجود، دارایی ناموجود، کامیت ناموجود، بج غلط و واژهٔ ممنوع هر کدام گزارش می‌شوند؛ بنرِ کامیت‌شده با خروجی توکن‌ها یکی است؛ اسکافولد مخزنی می‌سازد که از همان اولین اجرا پاس می‌شود؛ و اسکافولد جانگهدار را با عکس پروژه عوض می‌کند و توکن را روی همان نگه می‌دارد.
+🧪 پانزده تست: مخزن همهٔ بررسی‌ها را پاس می‌کند؛ عدد کهنه، سرفصل جابه‌جا، بلوک شل متفاوت، لینک ناموجود، تصویر ناموجود، دارایی ناموجود، کامیت ناموجود، بج غلط، واژهٔ ممنوع و خط 🌐 که بین دو صفحه فرق کند هر کدام گزارش می‌شوند؛ بنرِ کامیت‌شده با خروجی توکن‌ها یکی است؛ اسکافولد مخزنی می‌سازد که از همان اولین اجرا پاس می‌شود؛ اسکافولد جانگهدار را با عکس پروژه عوض می‌کند و توکن را روی همان نگه می‌دارد؛ و اسکافولد سایت خود پروژه را روی هر دو صفحه می‌گذارد بی‌آنکه قرارداد را بشکند.
 
 ## ⭐ تاریخچهٔ ستاره
 

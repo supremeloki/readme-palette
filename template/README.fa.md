@@ -10,6 +10,7 @@
 
 ![tests](https://img.shields.io/badge/tests-{{TESTS}}-23D4D4?style=flat-square)
 ![version](https://img.shields.io/badge/version-{{VERSION}}-23D4D4?style=flat-square)
+{{LIVE_BADGE}}
 
 </div>
 
@@ -26,6 +27,8 @@
 | 🐍 محیط | <!-- پر کن: زبان و نسخه --> | <!-- پر کن --> |
 | ⚡ نقطهٔ ورود | <!-- پر کن: دستوری که کسی اجرا می‌کند --> | یک دستور |
 | 📥 ورودی | <!-- پر کن: چه می‌خواند و به چه چیزی دست نمی‌زند --> | <!-- پر کن --> |
+
+{{LIVE_LINE_FA}}
 
 📌 <!-- پر کن: یک جمله که با «ادعا نمی‌شود:» شروع شود. -->
 

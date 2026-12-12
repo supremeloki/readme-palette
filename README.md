@@ -9,7 +9,7 @@
 **هر عدد باید از فایل بیاید** · *One README format for every repository.*
 
 [![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](VERSION)
-![tests](https://img.shields.io/badge/tests-13-23D4D4?style=flat-square)
+![tests](https://img.shields.io/badge/tests-15-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-none-8C9B9F?style=flat-square)
@@ -25,7 +25,7 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | | | |
 |---|---|---|
 | 📦 Version | `1.0.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.0.0-23D4D4?style=flat-square) |
-| 🧪 Tests | 13 tests, all passing | ![t](https://img.shields.io/badge/-13%20green-23D4D4?style=flat-square) |
+| 🧪 Tests | 15 tests, all passing | ![t](https://img.shields.io/badge/tests-15-green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `VERSION` file and a `tests/` folder | no network, no account, no database |
@@ -57,14 +57,22 @@ The order is fixed: tokens, then assets, then prose, then the contract. Editing 
 | 1️⃣ | `palette/tokens.json` | palette, fonts, motifs, the section names in both languages, banned words, and where each asset lives |
 | 2️⃣ | `palette/project.json` | wordmark, tagline, definition, emblem mode (`monogram`, `image`, `none`) |
 | 3️⃣ | `palette/brand.py` | renders `docs/brand/banner.svg` and `docs/brand/social.svg` from the two files |
-| 4️⃣ | `README.md`, `README.fa.md` | the prose, the status table, the badge row, the shell blocks, the project's own picture |
-| 5️⃣ | `palette/contract.py` | eleven checks; the test must see an empty list |
+| 4️⃣ | `README.md`, `README.fa.md` | the prose, the status table, the badge row, the shell blocks, the project's own picture and site |
+| 5️⃣ | `palette/contract.py` | twelve checks; the test must see an empty list |
 
 🖼 Each repository puts its own picture in 🧭 What it is. The kit ships a placeholder and one flag to replace it:
 
 ```bash
 python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po --about path/to/shot.jpg
 ```
+
+🌐 A project with its own site keeps the same shape. One flag puts the link in the fixed place — a line under the status table and a matching badge — so no section is added and two repositories still read alike:
+
+```bash
+python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po --live https://repo.vercel.app
+```
+
+The line reads `🌐 **Live** — [repo.vercel.app](https://repo.vercel.app)`. Pass `--live-label docs` or `--live-label demo` when the site is not the app itself. Without `--live`, neither the line nor the badge appears.
 
 ## ⚡ Quickstart
 
@@ -91,7 +99,7 @@ python -m unittest discover -s tests -t tests
 python -m unittest discover -s tests -t tests
 ```
 
-🧪 Thirteen tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge and a banned word are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; and the scaffold swaps the placeholder for a project picture and keeps the token pointing at it.
+🧪 Fifteen tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a banned word and a 🌐 site line that differs between the pages are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; and the scaffold puts a project's own site on both pages without breaking the contract.
 
 ## ⭐ Star history
 

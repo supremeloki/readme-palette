@@ -27,6 +27,7 @@ SHA = re.compile(r"`([0-9a-f]{7,40})`")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SRC = re.compile(r'(?:src|href)="([^"]+)"')
 BADGE = re.compile(r"img\.shields\.io/badge/tests-(\d+)")
+SITE = re.compile(r"^🌐 \*\*[^*]+\*\*.+\]\((https?://[^)\s]+)\)", flags=re.MULTILINE)
 CODE = re.compile(r"```.*?```", flags=re.DOTALL)
 
 
@@ -120,6 +121,9 @@ class Contract:
 
         if self.bash_blocks(self.readme) != self.bash_blocks(self.mirror):
             found.append("a shell block differs between the two languages")
+
+        if SITE.findall(self.text(self.readme)) != SITE.findall(self.text(self.mirror)):
+            found.append("the 🌐 site line differs between the two languages")
 
         for name, path in self.assets().items():
             if not (self.root / path).exists():
