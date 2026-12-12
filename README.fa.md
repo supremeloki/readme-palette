@@ -6,7 +6,7 @@
 
 # Readme Palette
 
-**هر عدد باید از فایل بیاید** · *One README format for every repository.*
+**هر عدد باید از فایل بیاید** · *One README format for every repository*
 
 [![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0)
 ![tests](https://img.shields.io/badge/tests-20-23D4D4?style=flat-square)
