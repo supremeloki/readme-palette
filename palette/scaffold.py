@@ -30,7 +30,11 @@ COPIES = {
     "palette/contract.py": "palette/contract.py",
     "palette/brand.py": "palette/brand.py",
     "palette/tokens.json": "palette/tokens.json",
+    "palette/fonts/latin-display.woff2": "palette/fonts/latin-display.woff2",
+    "palette/fonts/fa-display.woff2": "palette/fonts/fa-display.woff2",
     "tests/test_readme.py": "template/tests/test_readme.py",
+    "docs/brand/hero.jpg": "docs/brand/hero.jpg",
+    "docs/brand/about.svg": "template/assets/about-placeholder.svg",
 }
 
 
@@ -42,6 +46,20 @@ def render(template: str, values: dict[str, str]) -> str:
     if left:
         raise SystemExit(f"unfilled placeholder: {left[0]}")
     return text
+
+
+def retarget_about(target: Path, picture: str) -> None:
+    """Make the tokens name the picture that is actually on disk.
+
+    Without --about that is the placeholder; with it, the project's own file.
+    A token that points at a file nobody wrote is the drift this kit exists to catch.
+    """
+    path = target / "palette" / "tokens.json"
+    text = path.read_text(encoding="utf-8")
+    updated, changes = re.subn(r'("about"\s*:\s*")[^"]*(")', lambda found: found.group(1) + picture + found.group(2), text, count=1)
+    if not changes:
+        raise SystemExit("palette/tokens.json has no about entry to retarget")
+    path.write_text(updated, encoding="utf-8", newline="\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -56,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--definition-en", default="")
     parser.add_argument("--definition-fa", default="")
     parser.add_argument("--version", default="0.1.0")
+    parser.add_argument("--about", help="the project's own picture for 'What it is'")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
 
@@ -103,6 +122,25 @@ def main(argv: list[str] | None = None) -> int:
     for source, destination in (("README.md", "README.md"), ("README.fa.md", "README.fa.md")):
         page = (KIT / "template" / source).read_text(encoding="utf-8")
         (target / destination).write_text(render(page, values), encoding="utf-8", newline="\n")
+
+    picture = "docs/brand/about.svg"
+    if args.about:
+        source = Path(args.about).resolve()
+        if not source.exists():
+            raise SystemExit(f"{source} does not exist")
+        picture = f"docs/brand/about{source.suffix.lower()}"
+        shutil.copyfile(source, target / picture)
+        if picture != "docs/brand/about.svg":
+            (target / "docs/brand/about.svg").unlink(missing_ok=True)
+        for page in ("README.md", "README.fa.md"):
+            path = target / page
+            path.write_text(
+                path.read_text(encoding="utf-8").replace("docs/brand/about.svg", picture),
+                encoding="utf-8",
+                newline="\n",
+            )
+        print(f"  {picture}")
+    retarget_about(target, picture)
 
     banner, social = brand.write_assets(target)
     print(f"stamped {args.name} into {target}")

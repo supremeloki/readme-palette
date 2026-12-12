@@ -19,23 +19,37 @@
 
 ## 📊 Status
 
-| | |
-|---|---|
-| 📦 Version | `{{VERSION}}`, the value in [`VERSION`](VERSION) |
-| 🧪 Tests | {{TESTS}} tests, all passing |
-| 🐍 Runtime | <!-- FILL: language and version --> |
-| ⚡ Entry point | <!-- FILL: the command someone runs --> |
-| 📥 Input | <!-- FILL: what it reads, and what it never touches --> |
+| | | |
+|---|---|---|
+| 📦 Version | `{{VERSION}}`, the value in [`VERSION`](VERSION) | one number |
+| 🧪 Tests | {{TESTS}} tests, all passing | one command |
+| 🐍 Runtime | <!-- FILL: language and version --> | <!-- FILL --> |
+| ⚡ Entry point | <!-- FILL: the command someone runs --> | one command |
+| 📥 Input | <!-- FILL: what it reads, and what it never touches --> | <!-- FILL --> |
 
-<!-- FILL: one sentence that starts with "What is not claimed here:". -->
+📌 <!-- FILL: one sentence that starts with "What is not claimed here:". -->
 
 ## 🧭 What it is
 
+<p align="center">
+  <img src="docs/brand/about.svg" alt="{{NAME}}">
+</p>
+
 <!-- FILL: two short paragraphs. What the file or service is, and the one thing it refuses to do. -->
+
+- 🧩 **Pieces** — <!-- FILL: the parts someone has to touch -->
+- 🔁 **Loop** — <!-- FILL: what runs, and how often -->
+- 🚫 **Refusal** — <!-- FILL: the one thing it will not do -->
 
 ## ⚙ How it works
 
-<!-- FILL: the mechanism in three or four sentences, then a table or a small fenced block if it helps. -->
+<!-- FILL: the mechanism in three or four sentences. -->
+
+| Step | File | What it decides |
+|---|---|---|
+| 1️⃣ | <!-- FILL --> | <!-- FILL --> |
+| 2️⃣ | <!-- FILL --> | <!-- FILL --> |
+| 3️⃣ | <!-- FILL --> | <!-- FILL --> |
 
 ## ⚡ Quickstart
 
@@ -61,7 +75,14 @@ python -m unittest discover -s tests -t tests
 <!-- FILL: replace OWNER/REPO with the real slug once the repository is on GitHub. -->
 [![Star History Chart](https://api.star-history.com/svg?repos=OWNER/REPO&type=Date)](https://star-history.com/#OWNER/REPO&Date)
 
-
 ## 📄 License
 
 <!-- FILL: license or an explicit "no license yet". -->
+
+<p align="center">
+  <img src="docs/brand/hero.jpg" alt="MK18.Dev">
+</p>
+
+<p align="center">
+  📮 <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 part of the MK18.Dev shelf
+</p>
