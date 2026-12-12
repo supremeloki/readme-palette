@@ -80,7 +80,7 @@ python -m unittest discover -s tests -t tests
 
 ## 📄 مجوز
 
-<!-- پر کن: مجوز، یا صریح بنویس که مجوزی ندارد. -->
+<!-- پر کن: مجوز، یا صریح بنویس که مجوزی ندارد. اگر فایل LICENSE بسازی، قرارداد بج `license-*` را با آن می‌سنجد. -->
 
 <p align="center">
   <img src="docs/brand/hero.jpg" alt="MK18.Dev">

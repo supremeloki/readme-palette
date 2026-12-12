@@ -27,6 +27,7 @@ SHA = re.compile(r"`([0-9a-f]{7,40})`")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SRC = re.compile(r'(?:src|href)="([^"]+)"')
 BADGE = re.compile(r"img\.shields\.io/badge/tests-(\d+)")
+LICENSE_BADGE = re.compile(r"img\.shields\.io/badge/license-([A-Za-z0-9._%-]+)")
 SITE = re.compile(r"^🌐 \*\*[^*]+\*\*.+\]\((https?://[^)\s]+)\)", flags=re.MULTILINE)
 CODE = re.compile(r"```.*?```", flags=re.DOTALL)
 
@@ -147,11 +148,25 @@ class Contract:
                 if word.lower() in body:
                     found.append(f"{name}: banned word {word!r}")
 
+        licence = None
+        path = self.root / "LICENSE"
+        if path.exists():
+            first = path.read_text(encoding="utf-8").split()
+            licence = first[0].strip().lower() if first else None
+
         for name in (self.readme, self.mirror):
             body = self.text(name)
             for badge_count in BADGE.findall(body):
                 if badge_count != count:
                     found.append(f"{name}: badge says {badge_count} tests, the tree has {count}")
+
+            declared = [badge.replace("--", "-").lower() for badge in LICENSE_BADGE.findall(body)]
+            if licence is not None and not declared:
+                found.append(f"{name}: a LICENSE file exists but no license badge names it")
+            if licence is not None and declared and not any(
+                badge.startswith(licence) or licence.startswith(badge) for badge in declared
+            ):
+                found.append(f"{name}: license badge {declared[0]} does not match LICENSE ({licence})")
 
             targets = LINK.findall(body) + SRC.findall(body)
             for target in targets:
