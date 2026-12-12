@@ -1,0 +1,35 @@
+Contract evidence, 2026-12-12
+
+command: python -m unittest discover -s tests -t tests
+python: 3.15.2 on Windows
+exit code: 0
+Ran 18 tests in 2.666s
+tests that passed: 18
+failures or errors: 0
+contract problems: []
+
+test methods reported ok:
+  test_a_banned_word_is_reported
+  test_a_dead_commit_is_reported
+  test_a_diverging_shell_block_is_reported
+  test_a_license_badge_that_contradicts_the_file_is_reported
+  test_a_missing_image_is_reported
+  test_a_missing_link_target_is_reported
+  test_a_missing_token_asset_is_reported
+  test_a_reordered_heading_is_reported
+  test_a_site_line_that_diverges_is_reported
+  test_a_stale_count_is_reported
+  test_a_wrong_badge_is_reported
+  test_scaffold_gives_a_project_its_own_site
+  test_scaffold_labels_a_site_that_is_not_the_app
+  test_scaffold_refuses_to_replace_an_existing_page
+  test_scaffold_swaps_the_placeholder_for_the_project_picture
+  test_scaffold_writes_a_repository_that_passes
+  test_the_committed_banner_matches_the_tokens
+  test_the_repository_passes_every_rule
+
+tracked assets and sizes:
+  docs/brand/banner.svg          17.8 KB
+  docs/brand/social.svg          18.8 KB
+  docs/brand/about.jpg          170.3 KB
+  docs/brand/hero.jpg           116.2 KB

@@ -8,11 +8,11 @@
 
 **هر عدد باید از فایل بیاید** · *One README format for every repository.*
 
-[![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](VERSION)
-![tests](https://img.shields.io/badge/tests-15-23D4D4?style=flat-square)
+[![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0)
+![tests](https://img.shields.io/badge/tests-18-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
-![license](https://img.shields.io/badge/license-none-8C9B9F?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-8C9B9F?style=flat-square)
 
 </div>
 
@@ -25,7 +25,7 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | | | |
 |---|---|---|
 | 📦 Version | `1.0.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.0.0-23D4D4?style=flat-square) |
-| 🧪 Tests | 15 tests, all passing | ![t](https://img.shields.io/badge/tests-15%20green-23D4D4?style=flat-square) |
+| 🧪 Tests | 18 tests, all passing | ![t](https://img.shields.io/badge/tests-18%20green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `VERSION` file and a `tests/` folder | no network, no account, no database |
@@ -39,16 +39,18 @@ A README rots in one way: the page says a number the code stopped moving. This k
 ## 🧭 What it is
 
 <p align="center">
-  <img src="docs/brand/about.jpg" alt="Readme Palette - one format, every repository">
+  <img src="docs/brand/about.jpg" alt="Illustration: a technician assembles a miniature city on a workbench">
 </p>
 
-Three files and one test. [`palette/tokens.json`](palette/tokens.json) holds the colours, the fonts, the section order, the emojis and the words the pages may not use. [`palette/brand.py`](palette/brand.py) turns that file and [`palette/project.json`](palette/project.json) into the banner and the link card, deterministically, so a changed SVG is a real change. [`palette/contract.py`](palette/contract.py) reads the pair of pages and returns a list of problems; the test that expects an empty list is the enforcement.
+Four files and one test. [`palette/tokens.json`](palette/tokens.json) holds the colours, the fonts, the section order, the emojis and the words the pages may not use. [`palette/brand.py`](palette/brand.py) turns that file and [`palette/project.json`](palette/project.json) into the banner and the link card, deterministically, so a changed SVG is a real change. [`palette/contract.py`](palette/contract.py) reads the pair of pages and returns a list of problems; the test that expects an empty list is the enforcement.
 
 - 🧩 **Pieces** — the token file, the project file, the renderer, the two pages, and one command that stamps all of it into another repository.
 - 🔁 **Loop** — edit the tokens, stamp or edit the pages, run the suite. A page that drifted fails in seconds, not in review.
 - 🚫 **Refusal** — it will not approve a page whose count is stale, even when the right number appears somewhere else in the file.
 
 That refusal was the first bug this repository found in its own earlier draft: a loose substring check passed a wrong table cell because the correct number was three paragraphs below.
+
+The kit is measured against three existing README projects in [`docs/PRIOR-ART.md`](docs/PRIOR-ART.md): a specification, a visual template and a generator, none of which checks a page after it has been written.
 
 🎞 The banner is drawn, not photographed: the circuit dashes keep walking, the glow breathes and a soft scan crosses the field, all as SMIL inside the SVG, so it moves even when GitHub serves it as a plain image. The two faces are subset to the glyphs it draws (6 KB and 4 KB) and embedded as data URIs, so the type is the same on a machine that has neither font.
 
@@ -62,7 +64,7 @@ The order is fixed: tokens, then assets, then prose, then the contract. Editing 
 | 2️⃣ | `palette/project.json` | wordmark, tagline, definition, emblem mode (`monogram`, `image`, `none`) |
 | 3️⃣ | `palette/brand.py` | renders `docs/brand/banner.svg` and `docs/brand/social.svg` from the two files |
 | 4️⃣ | `README.md`, `README.fa.md` | the prose, the status table, the badge row, the shell blocks, the project's own picture and site |
-| 5️⃣ | `palette/contract.py` | twelve checks; the test must see an empty list |
+| 5️⃣ | `palette/contract.py` | thirteen checks; the test must see an empty list |
 
 🖼 Each repository puts its own picture in 🧭 What it is. The kit ships a placeholder and one flag to replace it:
 
@@ -103,7 +105,7 @@ python -m unittest discover -s tests -t tests
 python -m unittest discover -s tests -t tests
 ```
 
-🧪 Fifteen tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a banned word and a 🌐 site line that differs between the pages are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; and the scaffold puts a project's own site on both pages without breaking the contract.
+🧪 Eighteen tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, and refuses to replace a page without `--force`.
 
 ## ⭐ Star history
 
@@ -113,10 +115,10 @@ The chart is drawn by [star-history.com](https://star-history.com) from the repo
 
 ## 📄 License
 
-No license file, no release. This repository exists to be copied from; treat it as a template, not as a dependency.
+Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Mohammad Masoumi. Tag `v1.0.0` is the first release, and the version badge points at it. Copy the files, rename the sections, keep the contract; that is the whole point.
 
 <p align="center">
-  <img src="docs/brand/hero.jpg" alt="MK18.Dev">
+  <img src="docs/brand/hero.jpg" alt="MK18.Dev maker mark">
 </p>
 
 <p align="center">

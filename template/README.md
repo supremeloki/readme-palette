@@ -80,7 +80,7 @@ python -m unittest discover -s tests -t tests
 
 ## 📄 License
 
-<!-- FILL: license or an explicit "no license yet". -->
+<!-- FILL: license or an explicit "no license yet". The contract checks a `license-*` badge against `LICENSE` once that file exists. -->
 
 <p align="center">
   <img src="docs/brand/hero.jpg" alt="MK18.Dev">

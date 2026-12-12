@@ -22,6 +22,7 @@ from contract import Contract  # noqa: E402
 
 FILES = (
     "VERSION",
+    "LICENSE",
     "README.md",
     "README.fa.md",
     "palette/tokens.json",
@@ -138,6 +139,14 @@ class ContractTests(unittest.TestCase):
             problems = Contract(root=copy).problems()
         self.assertTrue(any("about.jpg" in problem for problem in problems), problems)
 
+    def test_a_license_badge_that_contradicts_the_file_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            (copy / "README.md").write_text(page.replace("license-MIT", "license-GPL-3.0"), encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("does not match LICENSE" in problem for problem in problems), problems)
+
 
 class AssetTests(unittest.TestCase):
     def test_the_committed_banner_matches_the_tokens(self):
@@ -196,6 +205,51 @@ class AssetTests(unittest.TestCase):
             self.assertIn("badge/live-online", page)
             self.assertIn("🌐 **Live** — [demo-app.vercel.app]", mirror)
             self.assertIn("سایت خودش", mirror)
+            self.assertEqual(Contract(root=target).problems(), [])
+
+    def test_scaffold_refuses_to_replace_an_existing_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "demo"
+            command = [
+                sys.executable,
+                str(ROOT / "palette/scaffold.py"),
+                "--target", str(target),
+                "--name", "demo",
+                "--lead", "Demo",
+                "--accent", "Repo",
+            ]
+            first = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            (target / "README.md").write_text("# mine\n", encoding="utf-8")
+            blocked = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(blocked.returncode, 0)
+            self.assertIn("--force", blocked.stderr)
+            self.assertEqual((target / "README.md").read_text(encoding="utf-8"), "# mine\n")
+            forced = subprocess.run(command + ["--force"], capture_output=True, text=True)
+            self.assertEqual(forced.returncode, 0, forced.stderr)
+            self.assertIn("# demo", (target / "README.md").read_text(encoding="utf-8"))
+
+    def test_scaffold_labels_a_site_that_is_not_the_app(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "demo"
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "palette/scaffold.py"),
+                    "--target", str(target),
+                    "--name", "demo",
+                    "--lead", "Demo",
+                    "--accent", "Repo",
+                    "--live", "https://demo.readthedocs.io",
+                    "--live-label", "docs",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            page = (target / "README.md").read_text(encoding="utf-8")
+            self.assertIn("badge/docs-online", page)
+            self.assertIn("🌐 **Docs** — [demo.readthedocs.io](https://demo.readthedocs.io)", page)
             self.assertEqual(Contract(root=target).problems(), [])
 
     def test_scaffold_swaps_the_placeholder_for_the_project_picture(self):
