@@ -10,6 +10,7 @@
 
 ![tests](https://img.shields.io/badge/tests-{{TESTS}}-23D4D4?style=flat-square)
 ![version](https://img.shields.io/badge/version-{{VERSION}}-23D4D4?style=flat-square)
+{{LIVE_BADGE}}
 
 </div>
 
@@ -26,6 +27,8 @@
 | 🐍 Runtime | <!-- FILL: language and version --> | <!-- FILL --> |
 | ⚡ Entry point | <!-- FILL: the command someone runs --> | one command |
 | 📥 Input | <!-- FILL: what it reads, and what it never touches --> | <!-- FILL --> |
+
+{{LIVE_LINE}}
 
 📌 <!-- FILL: one sentence that starts with "What is not claimed here:". -->
 

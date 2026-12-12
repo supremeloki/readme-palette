@@ -75,6 +75,15 @@ class ContractTests(unittest.TestCase):
             problems = Contract(root=copy).problems()
         self.assertTrue(any("shell block differs" in problem for problem in problems), problems)
 
+    def test_a_site_line_that_diverges_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            line = "🌐 **Live** — [one.vercel.app](https://one.vercel.app) · a site of its own, checked by hand\n"
+            (copy / "README.md").write_text(page + "\n" + line, encoding="utf-8")
+            problems = Contract(root=copy).problems()
+        self.assertTrue(any("site line differs" in problem for problem in problems), problems)
+
     def test_a_missing_link_target_is_reported(self):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)
@@ -163,6 +172,31 @@ class AssetTests(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertEqual(Contract(root=target).problems(), [])
             self.assertTrue((target / "docs/brand/banner.svg").exists())
+
+    def test_scaffold_gives_a_project_its_own_site(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "demo"
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "palette/scaffold.py"),
+                    "--target", str(target),
+                    "--name", "demo",
+                    "--lead", "Demo",
+                    "--accent", "Repo",
+                    "--live", "https://demo-app.vercel.app",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            page = (target / "README.md").read_text(encoding="utf-8")
+            mirror = (target / "README.fa.md").read_text(encoding="utf-8")
+            self.assertIn("🌐 **Live** — [demo-app.vercel.app](https://demo-app.vercel.app)", page)
+            self.assertIn("badge/live-online", page)
+            self.assertIn("🌐 **Live** — [demo-app.vercel.app]", mirror)
+            self.assertIn("سایت خودش", mirror)
+            self.assertEqual(Contract(root=target).problems(), [])
 
     def test_scaffold_swaps_the_placeholder_for_the_project_picture(self):
         one_pixel = base64.b64decode(

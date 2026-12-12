@@ -6,6 +6,10 @@
         --definition-en "One sentence: what it does, for whom." \
         --definition-fa "یک جمله: چه می‌کند، برای چه کسی."
 
+Add --about path/to/shot.jpg to replace the placeholder picture, and
+--live https://my-project.vercel.app when the project has a site of its own;
+both land in the one place the format reserves for them.
+
 It writes the two pages, the token files, the contract, its tests, and the two
 SVGs. It never overwrites a README that already exists unless --force is given,
 and it touches nothing else in the target folder.
@@ -19,6 +23,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent
@@ -75,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--definition-fa", default="")
     parser.add_argument("--version", default="0.1.0")
     parser.add_argument("--about", help="the project's own picture for 'What it is'")
+    parser.add_argument("--live", help="the project's own site, such as a Vercel URL")
+    parser.add_argument("--live-label", default="live", help="what the site is: live, demo, docs")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
 
@@ -108,6 +115,18 @@ def main(argv: list[str] | None = None) -> int:
 
     from contract import Contract  # noqa: E402  (after the kit is in place)
 
+    label = re.sub(r"[^a-z0-9]+", "", args.live_label.lower()) or "live"
+    title = args.live_label.strip().capitalize()
+    live_badge = ""
+    live_line = ""
+    live_line_fa = ""
+    if args.live:
+        url = args.live.strip()
+        host = urlparse(url if "//" in url else "https://" + url).netloc
+        live_badge = f"![{label}](https://img.shields.io/badge/{label}-online-23D4D4?style=flat-square)"
+        live_line = f"🌐 **{title}** — [{host}]({url}) · a site of its own, checked by hand"
+        live_line_fa = f"🌐 **{title}** — [{host}]({url}) · سایت خودش، دستی بررسی می‌شود"
+
     tests = str(Contract(root=target).counted())
     values = {
         "NAME": args.name,
@@ -118,6 +137,9 @@ def main(argv: list[str] | None = None) -> int:
         "TAGLINE_FA": args.tagline_fa,
         "DEFINITION_EN": args.definition_en,
         "DEFINITION_FA": args.definition_fa,
+        "LIVE_BADGE": live_badge,
+        "LIVE_LINE": live_line,
+        "LIVE_LINE_FA": live_line_fa,
     }
     for source, destination in (("README.md", "README.md"), ("README.fa.md", "README.fa.md")):
         page = (KIT / "template" / source).read_text(encoding="utf-8")
@@ -147,6 +169,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {banner.relative_to(target)}")
     print(f"  {social.relative_to(target)}")
     print(f"  Status rows claim {tests} tests")
+    if args.live:
+        print(f"  {args.live_label.capitalize()} line: {host}")
     print("next: fill the prose, then python -m unittest discover -s tests -t tests")
     return 0
 
