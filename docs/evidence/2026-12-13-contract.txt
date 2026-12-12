@@ -1,0 +1,17 @@
+readme-palette 1.1.0 - contract run 2026-12-13
+
+$ python -m unittest discover -s tests -t tests
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 12.175s
+
+OK
+
+$ python palette/contract.py --root .
+OK: 26 tests, version 1.1.0
+
+$ python -m ruff check .
+All checks passed!
+
+$ python palette/brand.py --root . --site-check
+docs/index.html matches the tokens

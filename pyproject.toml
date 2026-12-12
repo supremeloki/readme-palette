@@ -1,0 +1,24 @@
+# Configuration only: the kit is copied into a repository, not installed.
+# `palette/` is importable as a plain folder, so there is no build step.
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["template"]
+src = ["palette", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Banner and link card are SVG written as literals: one element per line, long by nature.
+"palette/brand.py" = ["E501"]
+
+[tool.coverage.run]
+source = ["palette"]
+branch = true
+omit = ["palette/tools/*", "palette/scaffold.py"]
+
+[tool.coverage.report]
+skip_empty = true
+show_missing = true

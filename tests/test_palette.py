@@ -25,11 +25,11 @@ FILES = (
     "LICENSE",
     "README.md",
     "README.fa.md",
+    "CHANGELOG.md",
     "palette/tokens.json",
     "palette/project.json",
     "palette/brand.py",
     "palette/contract.py",
-    "tests/test_palette.py",
     "docs/brand/banner.svg",
     "docs/brand/social.svg",
     "docs/brand/hero.jpg",
@@ -42,6 +42,9 @@ def copied(folder: str) -> Path:
     for name in FILES:
         (copy / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, copy / name)
+    for path in sorted((ROOT / "tests").glob("test_*.py")):
+        (copy / "tests" / path.name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(path, copy / "tests" / path.name)
     return copy
 
 
@@ -55,7 +58,9 @@ class ContractTests(unittest.TestCase):
             copy = copied(folder)
             page = (copy / "README.md").read_text(encoding="utf-8")
             row = next(line for line in page.splitlines() if " Tests |" in line)
-            (copy / "README.md").write_text(page.replace(row, f"| Tests | {actual + 1} tests, all passing |"), encoding="utf-8")
+            (copy / "README.md").write_text(
+                page.replace(row, f"| Tests | {actual + 1} tests, all passing |"), encoding="utf-8"
+            )
             problems = Contract(root=copy).problems()
         self.assertTrue(any(f"Status row says {actual + 1}" in problem for problem in problems), problems)
 
@@ -64,7 +69,9 @@ class ContractTests(unittest.TestCase):
             copy = copied(folder)
             page = (copy / "README.md").read_text(encoding="utf-8")
             first = page.index("\n## ")
-            (copy / "README.md").write_text(page[:first] + "\n## State" + page[page.index("\n", first + 1):], encoding="utf-8")
+            (copy / "README.md").write_text(
+                page[:first] + "\n## State" + page[page.index("\n", first + 1):], encoding="utf-8"
+            )
             problems = Contract(root=copy).problems()
         self.assertTrue(any("headings do not follow" in problem for problem in problems), problems)
 
@@ -98,7 +105,10 @@ class ContractTests(unittest.TestCase):
             copy = copied(folder)
             subprocess.run(["git", "init", "-q"], cwd=copy, check=True)
             subprocess.run(
-                ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "one"],
+                [
+                    "git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                    "commit", "-q", "--allow-empty", "-m", "one",
+                ],
                 cwd=copy,
                 check=True,
             )
@@ -120,7 +130,9 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)
             page = (copy / "README.md").read_text(encoding="utf-8")
-            (copy / "README.md").write_text(page.replace(f"badge/tests-{actual}-", f"badge/tests-{actual + 7}-"), encoding="utf-8")
+            (copy / "README.md").write_text(
+                page.replace(f"badge/tests-{actual}-", f"badge/tests-{actual + 7}-"), encoding="utf-8"
+            )
             problems = Contract(root=copy).problems()
         self.assertTrue(any("badge says" in problem for problem in problems), problems)
 
@@ -129,7 +141,9 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)
             page = (copy / "README.md").read_text(encoding="utf-8")
-            (copy / "README.md").write_text(page.replace(f"badge/version-{version}-", "badge/version-9.9.9-"), encoding="utf-8")
+            (copy / "README.md").write_text(
+                page.replace(f"badge/version-{version}-", "badge/version-9.9.9-"), encoding="utf-8"
+            )
             problems = Contract(root=copy).problems()
         self.assertTrue(any("version badge says 9.9.9" in problem for problem in problems), problems)
 
@@ -174,6 +188,18 @@ class AssetTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(site.returncode, 0, site.stdout + site.stderr)
+
+    def test_the_writer_lands_both_svgs_and_the_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            banner, social = brand.write_assets(copy)
+            self.assertTrue(banner.read_text(encoding="utf-8").startswith("<svg"))
+            self.assertTrue(social.read_text(encoding="utf-8").startswith("<svg"))
+            page = brand.site_page(copy)
+            version = (copy / "VERSION").read_text(encoding="utf-8").strip()
+            self.assertIn("<title>Readme Palette", page)
+            self.assertIn('property="og:title"', page)
+            self.assertIn(f"v{version}", page)
 
     def test_scaffold_writes_a_repository_that_passes(self):
         with tempfile.TemporaryDirectory() as folder:

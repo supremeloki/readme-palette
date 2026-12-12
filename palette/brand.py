@@ -103,7 +103,7 @@ def traces(width: int, colors: dict[str, str], animated: bool) -> str:
     """Three circuit lines with dashes that keep walking."""
     rows = ((64, 0.10), (170, 0.08), (206, 0.07))
     markup = ""
-    for index, (y, alpha) in enumerate(rows):
+    for y, alpha in rows:
         d = f"M 0 {y} H {width * 0.3} L {width * 0.36} {y - 16} H {width * 0.62} L {width * 0.68} {y} H {width}"
         dash = (
             '<animate attributeName="stroke-dashoffset" values="0;-96" dur="7s" '
@@ -231,7 +231,7 @@ def write_assets(root: Path) -> tuple[Path, Path]:
         try:
             ET.fromstring(svg)
         except ET.ParseError as error:
-            raise SystemExit(f"{name} is not well-formed XML: {error}")
+            raise SystemExit(f"{name} is not well-formed XML: {error}") from error
     folder = root / str(tokens["assets"]["banner"])  # type: ignore[index]
     folder = folder.parent
     folder.mkdir(parents=True, exist_ok=True)
@@ -245,6 +245,14 @@ SITE_TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{description}">
+<meta name="theme-color" content="{ink}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{title}">
+<meta property="og:title" content="{title} · {tagline_en}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
 <title>{title} · {tagline_en}</title>
 <style>
   :root {{
@@ -332,6 +340,8 @@ def site_page(root: Path) -> str:
         )
     return SITE_TEMPLATE.format(
         title=escape_html(f"{wordmark['lead']} {wordmark['accent']}"),
+        description=escape_html(str(voice["definition_en"])),
+        og_image=escape_html(f"{home}/raw/main/docs/brand/banner.svg" if home else "brand/banner.svg"),
         lead=escape_html(str(wordmark["lead"])),
         accent=escape_html(str(wordmark["accent"])),
         tagline_en=escape_html(str(voice["banner_en"])),
@@ -350,11 +360,11 @@ def site_page(root: Path) -> str:
     )
 
 
-def rasterise(svg_path: Path, png_path: Path, width: int, height: int, scale: float) -> None:
+def rasterise(svg_path: Path, png_path: Path, width: int, height: int, scale: float) -> None:  # pragma: no cover
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        raise SystemExit("rasterise needs playwright: pip install playwright && playwright install chromium")
+        raise SystemExit("rasterise needs playwright: pip install playwright && playwright install chromium") from None
     html = (
         "<!doctype html><meta charset='utf-8'>"
         "<style>html,body{margin:0;background:transparent}"
@@ -373,7 +383,7 @@ def rasterise(svg_path: Path, png_path: Path, width: int, height: int, scale: fl
             browser.close()
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> int:  # pragma: no cover  (the suite runs it as a process)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=str(HERE.parent), help="repository that holds palette/ and VERSION")
     parser.add_argument("--png", metavar="PATH", help="also write a preview PNG of the banner")

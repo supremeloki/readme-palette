@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to contribute
+    url: https://github.com/supremeloki/readme-palette/blob/main/CONTRIBUTING.md
+    about: The three commands a pull request must pass, and how to add a section.
+  - name: Security report
+    url: https://github.com/supremeloki/readme-palette/blob/main/SECURITY.md
+    about: Report privately to mk18.dev@gmail.com instead of opening an issue.
