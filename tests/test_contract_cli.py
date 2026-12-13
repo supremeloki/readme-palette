@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -26,6 +27,17 @@ class CommandLineTests(unittest.TestCase):
         )
         self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
         self.assertIn("OK:", clean.stdout)
+
+        machine = subprocess.run(
+            [sys.executable, str(CLI), "--root", str(ROOT), "--json"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(machine.returncode, 0, machine.stdout + machine.stderr)
+        report = json.loads(machine.stdout)
+        self.assertEqual(report["problems"], [])
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["version"], (ROOT / "VERSION").read_text(encoding="utf-8").strip())
 
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder) / "repo"

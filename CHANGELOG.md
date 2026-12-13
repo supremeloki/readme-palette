@@ -7,6 +7,24 @@ must equal `VERSION`, and the suite fails when it does not.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
+### Added
+
+- `python palette/contract.py --root . --json` prints one object — root,
+  version, test count, `ok` and the problems — for a hook that already speaks
+  JSON.
+- A CodeQL workflow on push, pull request and a weekly schedule, with the
+  security-extended queries.
+- A coverage gate: the contract workflow fails under 85%, and pip wheels are
+  cached between runs.
+- `CODE_OF_CONDUCT.md`, adopting the Contributor Covenant 2.1.
+
+### Changed
+
+- The showcase page carries a favicon drawn from the ink and signal colours, so
+  neither the page nor the browser tab is blank.
+
 ## [1.1.1] - 2026-12-13
 
 ### Fixed
@@ -59,7 +77,8 @@ must equal `VERSION`, and the suite fails when it does not.
 - A scaffold that stamps all of it into another repository with one command.
 - GitHub Actions from Python 3.10 to 3.13 and an MIT licence.
 
-[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.2.0
 [1.1.1]: https://github.com/supremeloki/readme-palette/releases/tag/v1.1.1
 [1.1.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.1.0
 [1.0.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0

@@ -8,7 +8,7 @@
 
 **هر عدد باید از فایل بیاید** · *One README format for every repository*
 
-[![version](https://img.shields.io/badge/version-1.1.1-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.1.1)
+[![version](https://img.shields.io/badge/version-1.2.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.2.0)
 ![tests](https://img.shields.io/badge/tests-26-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
@@ -25,7 +25,7 @@
 
 | | | |
 |---|---|---|
-| 📦 نسخه | `1.1.1`، همان مقدار [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.1.1-23D4D4?style=flat-square) |
+| 📦 نسخه | `1.2.0`، همان مقدار [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.2.0-23D4D4?style=flat-square) |
 | 🧪 تست | 26 تست، همه سبز | ![t](https://img.shields.io/badge/tests-26%20green-23D4D4?style=flat-square) |
 | 🐍 محیط | پایتون ۳٫۱۰ یا تازه‌تر، فقط کتابخانهٔ استاندارد | بدون وابستگی |
 | ⚡ نقطهٔ ورود | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | یک دستور |
@@ -107,7 +107,7 @@ python -m unittest discover -s tests -t tests
 python palette/contract.py --root .
 ```
 
-🧪 بیست‌وشش تست: مخزن همهٔ بررسی‌ها را پاس می‌کند؛ عدد کهنه، سرفصل جابه‌جا، بلوک شل متفاوت، لینک ناموجود، تصویر ناموجود، دارایی ناموجود، کامیت ناموجود، بج غلط، بج نسخهٔ غلط، واژهٔ ممنوع، خط 🌐 که بین دو صفحه فرق کند و بج مجوزی که با فایل `LICENSE` نمی‌خواند هر کدام گزارش می‌شوند؛ بنرِ کامیت‌شده با خروجی توکن‌ها یکی است؛ اسکافولد مخزنی می‌سازد که از همان اولین اجرا پاس می‌شود؛ اسکافولد جانگهدار را با عکس پروژه عوض می‌کند و توکن را روی همان نگه می‌دارد؛ اسکافولد سایت خود پروژه را روی هر دو صفحه می‌گذارد، سایتی را که خود اپ نیست برچسب می‌زند، صفحهٔ موجود را بدون `--force` جایگزین نمی‌کند و فونت‌های نمایشی را برای شعار تازه از نو می‌بُرد؛ بج نسخه هم روی هر دو صفحه باید همان باشد که `VERSION` می‌گوید؛ نویسنده هر دو SVG و صفحه‌ای را که از آن‌ها ساخته می‌شود می‌نشاند؛ فایل تحویلی [`tests/test_readme.py`](tests/test_readme.py) پیش از کپی شدن در مخزن دیگر همین‌جا پاس می‌شود؛ قرارداد از خط فرمان هم پاسخ می‌دهد و روی عدد کهنه کد خروج ۱ می‌دهد؛ فایل توکن چهار رنگ، هشت سرفصل به ترتیب و چهار مسیر دارایی موجود را نگه می‌دارد؛ و تازه‌ترین مدخل تاریخ‌دار [`CHANGELOG.md`](CHANGELOG.md) همان نسخهٔ `VERSION` است.
+🧪 بیست‌وشش تست: مخزن همهٔ بررسی‌ها را پاس می‌کند؛ عدد کهنه، سرفصل جابه‌جا، بلوک شل متفاوت، لینک ناموجود، تصویر ناموجود، دارایی ناموجود، کامیت ناموجود، بج غلط، بج نسخهٔ غلط، واژهٔ ممنوع، خط 🌐 که بین دو صفحه فرق کند و بج مجوزی که با فایل `LICENSE` نمی‌خواند هر کدام گزارش می‌شوند؛ بنرِ کامیت‌شده با خروجی توکن‌ها یکی است؛ اسکافولد مخزنی می‌سازد که از همان اولین اجرا پاس می‌شود؛ اسکافولد جانگهدار را با عکس پروژه عوض می‌کند و توکن را روی همان نگه می‌دارد؛ اسکافولد سایت خود پروژه را روی هر دو صفحه می‌گذارد، سایتی را که خود اپ نیست برچسب می‌زند، صفحهٔ موجود را بدون `--force` جایگزین نمی‌کند و فونت‌های نمایشی را برای شعار تازه از نو می‌بُرد؛ بج نسخه هم روی هر دو صفحه باید همان باشد که `VERSION` می‌گوید؛ نویسنده هر دو SVG و صفحه‌ای را که از آن‌ها ساخته می‌شود می‌نشاند؛ فایل تحویلی [`tests/test_readme.py`](tests/test_readme.py) پیش از کپی شدن در مخزن دیگر همین‌جا پاس می‌شود؛ قرارداد از خط فرمان و به شکل یک شیء JSON هم پاسخ می‌دهد و روی عدد کهنه کد خروج ۱ می‌دهد؛ فایل توکن چهار رنگ، هشت سرفصل به ترتیب و چهار مسیر دارایی موجود را نگه می‌دارد؛ و تازه‌ترین مدخل تاریخ‌دار [`CHANGELOG.md`](CHANGELOG.md) همان نسخهٔ `VERSION` است.
 
 ## ⭐ تاریخچهٔ ستاره
 
@@ -117,7 +117,7 @@ python palette/contract.py --root .
 
 ## 📄 مجوز
 
-با مجوز MIT منتشر شده: [`LICENSE`](LICENSE) را ببین. حق نشر ۲۰۲۶، S. Mohammad Masoumi. تگ‌ها `v1.0.0`، `v1.1.0` و `v1.1.1` هستند؛ بج نسخه به [انتشار جاری](https://github.com/supremeloki/readme-palette/releases) اشاره می‌کند، تغییرها در [`CHANGELOG.md`](CHANGELOG.md) فهرست شده‌اند، دستورهایی که هر پول‌ریکوئست باید پاس کند در [`CONTRIBUTING.md`](CONTRIBUTING.md) آمده و گزارش امنیتی به [`SECURITY.md`](SECURITY.md) می‌رود. فایل‌ها را کپی کن، سرفصل‌ها را عوض کن، قرارداد را نگه دار؛ تمام هدف همین است.
+با مجوز MIT منتشر شده: [`LICENSE`](LICENSE) را ببین. حق نشر ۲۰۲۶، S. Mohammad Masoumi. تگ‌ها `v1.0.0`، `v1.1.0`، `v1.1.1` و `v1.2.0` هستند؛ بج نسخه به [انتشار جاری](https://github.com/supremeloki/readme-palette/releases) اشاره می‌کند، تغییرها در [`CHANGELOG.md`](CHANGELOG.md) فهرست شده‌اند، دستورهایی که هر پول‌ریکوئست باید پاس کند در [`CONTRIBUTING.md`](CONTRIBUTING.md) آمده و گزارش امنیتی به [`SECURITY.md`](SECURITY.md) می‌رود. فایل‌ها را کپی کن، سرفصل‌ها را عوض کن، قرارداد را نگه دار؛ تمام هدف همین است.
 
 <p align="center">
   <img src="docs/brand/hero.jpg" alt="نشان سازندهٔ MK18.Dev">

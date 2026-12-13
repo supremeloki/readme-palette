@@ -206,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover  (tests/test
     """
     parser = argparse.ArgumentParser(description="Compare a README pair with the repository it describes.")
     parser.add_argument("--root", default=".", help="repository that holds the two pages and VERSION")
+    parser.add_argument("--json", action="store_true", help="print one JSON object instead of lines")
     args = parser.parse_args(argv)
 
     contract = Contract(root=Path(args.root).resolve())
@@ -215,13 +216,28 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover  (tests/test
         print(f"missing {missing.filename}", file=sys.stderr)
         return 2
 
-    for problem in problems:
-        print(f"  {problem}")
-    if problems:
-        print(f"{len(problems)} problem(s): the page is behind the tree", file=sys.stderr)
-        return 1
-    print(f"OK: {contract.counted()} tests, version {contract.version()}")
-    return 0
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "root": str(contract.root),
+                    "version": contract.version(),
+                    "tests": contract.counted(),
+                    "ok": not problems,
+                    "problems": problems,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+    else:
+        for problem in problems:
+            print(f"  {problem}")
+        if problems:
+            print(f"{len(problems)} problem(s): the page is behind the tree", file=sys.stderr)
+        else:
+            print(f"OK: {contract.counted()} tests, version {contract.version()}")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
