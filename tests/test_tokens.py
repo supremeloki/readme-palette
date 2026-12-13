@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOKENS = ROOT / "palette" / "tokens.json"
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
-SECTIONS = ("status", "what", "how", "quickstart", "limits", "tests", "stars", "license")
+SECTIONS = ("status", "live", "what", "how", "quickstart", "limits", "tests", "stars", "license")
 ASSET_SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp"}
 
 

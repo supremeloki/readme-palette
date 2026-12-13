@@ -3,7 +3,7 @@ readme-palette 1.0.0 - contract run 2026-12-13
 $ python -m unittest discover -s tests -t tests
 .................................
 ----------------------------------------------------------------------
-Ran 33 tests in 67.339s
+Ran 33 tests in 64.300s
 
 OK
 
@@ -16,10 +16,10 @@ All checks passed!
 $ python -m coverage report --fail-under=88
 Name                  Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------------------
-palette\brand.py        131      4     22      4    95%   37, 233-234, 340->351, 359->362, 443
+palette\brand.py        137      4     24      5    94%   37, 233-234, 340->351, 352->364, 372->375, 456
 palette\contract.py     137     14     68      7    89%   46-54, 106, 132, 138, 157, 182, 208->203, 259
 -----------------------------------------------------------------
-TOTAL                   268     18     90     11    91%
+TOTAL                   274     18     92     12    91%
 
 1 empty file skipped.
 

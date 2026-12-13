@@ -28,9 +28,11 @@
 | ⚡ Entry point | <!-- FILL: the command someone runs --> | one command |
 | 📥 Input | <!-- FILL: what it reads, and what it never touches --> | <!-- FILL --> |
 
-{{LIVE_LINE}}
-
 📌 <!-- FILL: one sentence that starts with "What is not claimed here:". -->
+
+## 🌐 Live
+
+{{LIVE_LINE}}
 
 ## 🧭 What it is
 

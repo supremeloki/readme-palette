@@ -350,7 +350,16 @@ def site_page(root: Path) -> str:
         )
     support = str(project.get("support", "")).strip()
     if support:
-        line = f'    <a href="{escape_html(support)}">Buy me a coffee</a>'
+        slug = support.rstrip("/").rsplit("/", 1)[-1]
+        sticker = (
+            "https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95"
+            f"&slug={escape_html(slug)}&button_colour=23D4D4&font_colour=02080A"
+            "&font_family=Poppins&outline_colour=02080A&coffee_colour=ffffff"
+        )
+        line = (
+            f'    <a class="support" href="{escape_html(support)}">'
+            f'<img src="{sticker}" alt="Buy me a coffee" height="36"></a>'
+        )
         links = f"{links}\n{line}" if links else line
     favicon = (
         "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"

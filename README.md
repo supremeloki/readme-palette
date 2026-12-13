@@ -17,7 +17,7 @@
 
 </div>
 
-یک قالب ریدمی برای همهٔ مخزن‌ها: بنر، جدول وضعیت، هشت سرفصل، آینهٔ فارسی و تستی که وقتی صفحه از کد عقب بیفتد می‌شکند.
+یک قالب ریدمی برای همهٔ مخزن‌ها: بنر، جدول وضعیت، نه سرفصل، آینهٔ فارسی و تستی که وقتی صفحه از کد عقب بیفتد می‌شکند.
 
 A README rots in one way: the page says a number the code stopped moving. This kit gives every repository the same sections, one token file that decides the look, and a contract test that fails when the version, the test count, the heading order, a shell block, a link, a badge, an asset or a commit reference drifts. Nothing here writes your prose. It only refuses to let the page lie about the tree.
 
@@ -31,11 +31,13 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `tests/` folder; the scaffold writes `VERSION` | no network, no account, no database |
 
+📌 What is not claimed here: it does not write your prose, choose your sections for you, or prove that a number you typed is true. It compares the page with the tree and names the line that disagrees. The numbers still come from you.
+
+## 🌐 Live
+
 🌐 **Live** — [supremeloki.github.io/readme-palette](https://supremeloki.github.io/readme-palette/) · the kit's own showcase page, rendered from these tokens
 
 *The line belongs to the format: a project that passes `--live` puts its own address here, and this repository points at the page above.*
-
-📌 What is not claimed here: it does not write your prose, choose your sections for you, or prove that a number you typed is true. It compares the page with the tree and names the line that disagrees. The numbers still come from you.
 
 ## 🧭 What it is
 
@@ -117,13 +119,11 @@ python -m unittest discover -s tests -t tests
 python palette/contract.py --root .
 ```
 
-🧪 Thirty-three tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names; the writer lands the two SVGs and the page it renders from them; the shipped [`tests/test_readme.py`](tests/test_readme.py) passes here before it is copied into another repository; the contract answers from the command line and as one JSON object, with exit code 1 on a stale count and 2 on a missing page; the committed link card is a 1200×630 PNG that the page points at; the page offers a motionless banner and a keyboard path; the command line answers `--version`; the kit installs as a package that names three commands; the emblem can be an image or absent; the token file keeps four colours, eight sections in order and four asset paths that exist; and the newest dated entry in [`CHANGELOG.md`](CHANGELOG.md) is the version in `VERSION`.
+🧪 Thirty-three tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names; the writer lands the two SVGs and the page it renders from them; the shipped [`tests/test_readme.py`](tests/test_readme.py) passes here before it is copied into another repository; the contract answers from the command line and as one JSON object, with exit code 1 on a stale count and 2 on a missing page; the committed link card is a 1200×630 PNG that the page points at; the page offers a motionless banner and a keyboard path; the command line answers `--version`; the kit installs as a package that names three commands; the emblem can be an image or absent; the token file keeps four colours, nine sections in order and four asset paths that exist; and the newest dated entry in [`CHANGELOG.md`](CHANGELOG.md) is the version in `VERSION`.
 
 ## ⭐ Star history
 
 <a href="https://star-history.com/#supremeloki/readme-palette&Date"><img src="https://api.star-history.com/svg?repos=supremeloki/readme-palette&type=Date" width="820" alt="Star history chart" /></a>
-
-The chart is drawn by [star-history.com](https://star-history.com) from the repository itself, so it stays empty until the first star arrives. Nothing in this file counts stars; the service reads them when the page is opened.
 
 ## 📄 License
 
@@ -134,5 +134,10 @@ Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Moha
 </p>
 
 <p align="center">
-  📮 <a href="https://buymeacoffee.com/mk18dev">Buy me a coffee</a> · <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 part of the MK18.Dev shelf
+<p align="center">
+  <a href="https://buymeacoffee.com/mk18dev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=mk18dev&button_colour=23D4D4&font_colour=02080A&font_family=Poppins&outline_colour=02080A&coffee_colour=ffffff" alt="Buy me a coffee" height="44"></a>
+</p>
+
+<p align="center">
+  📮 <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 part of the MK18.Dev shelf
 </p>
