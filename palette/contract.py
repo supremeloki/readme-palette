@@ -33,11 +33,17 @@ VERSION_BADGE = re.compile(r"img\.shields\.io/badge/version-([0-9A-Za-z.%]+?)-(?
 LICENSE_BADGE = re.compile(r"img\.shields\.io/badge/license-([A-Za-z0-9._%-]+)")
 SITE = re.compile(r"^🌐 \*\*[^*]+\*\*.+\]\((https?://[^)\s]+)\)", flags=re.MULTILINE)
 CODE = re.compile(r"```.*?```", flags=re.DOTALL)
+HERE = Path(__file__).resolve().parent
 
 
 def latin(markup: str) -> str:
     """Persian digits back to ASCII, so one regex reads both pages."""
     return markup.translate(str.maketrans(DIGITS_FA, "0123456789"))
+
+
+def kit_version() -> str:
+    """The version of the kit on disk, not of the repository being checked."""
+    return (HERE.parent / "VERSION").read_text(encoding="utf-8").strip()
 
 
 def fenced(markup: str) -> list[tuple[str, str]]:
@@ -207,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover  (tests/test
     parser = argparse.ArgumentParser(description="Compare a README pair with the repository it describes.")
     parser.add_argument("--root", default=".", help="repository that holds the two pages and VERSION")
     parser.add_argument("--json", action="store_true", help="print one JSON object instead of lines")
+    parser.add_argument("--version", action="version", version=f"readme-palette {kit_version()}")
     args = parser.parse_args(argv)
 
     contract = Contract(root=Path(args.root).resolve())

@@ -19,6 +19,7 @@ import argparse
 import base64
 import json
 import math
+import re
 import tempfile
 import xml.etree.ElementTree as ET  # nosec B405 - parses our own markup only
 from html import escape as escape_html
@@ -224,6 +225,15 @@ def social_svg(root: Path, tokens: dict[str, object], project: dict[str, object]
 """
 
 
+def motion(svg: str) -> str:
+    """The same drawing with every SMIL animation removed.
+
+    `<picture>` picks this file when the reader asks for less motion, because a
+    media query cannot reach the animation inside an SVG loaded by `<img>`.
+    """
+    return re.sub(r"<animate\b[^>]*/>", "", svg)
+
+
 def write_assets(root: Path) -> tuple[Path, Path]:
     tokens, project = load(root)
     markup = (("banner.svg", banner_svg(root, tokens, project)), ("social.svg", social_svg(root, tokens, project)))
@@ -237,6 +247,7 @@ def write_assets(root: Path) -> tuple[Path, Path]:
     folder.mkdir(parents=True, exist_ok=True)
     for name, svg in markup:
         (folder / name).write_text(svg, encoding="utf-8", newline="\n")
+    (folder / "banner-static.svg").write_text(motion(markup[0][1]), encoding="utf-8", newline="\n")
     return folder / "banner.svg", folder / "social.svg"
 
 
@@ -248,6 +259,7 @@ SITE_TEMPLATE = """<!doctype html>
 <link rel="icon" href="{favicon}">
 <meta name="description" content="{description}">
 <meta name="theme-color" content="{ink}">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{title}">
 <meta property="og:title" content="{title} · {tagline_en}">
@@ -286,14 +298,21 @@ SITE_TEMPLATE = """<!doctype html>
   footer {{ border-top: 1px solid rgb(247 247 247 / 12%); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.92rem; }}
   a {{ color: var(--signal); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
+  a:focus-visible {{ outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 4px; text-decoration: underline; }}
+  .skip {{ position: absolute; left: -9999px; top: 12px; background: var(--signal); color: var(--ink); padding: 10px 14px; border-radius: 8px; font-weight: 600; }}
+  .skip:focus-visible {{ left: 12px; }}
   .version {{ color: var(--muted); }}
   @media (max-width: 560px) {{ .swatches {{ grid-template-columns: repeat(2, 1fr); }} }}
 </style>
 </head>
 <body>
-<main>
-  <img class="banner" src="brand/banner.svg" alt="{title} banner">
-  <h1>{lead}<span>{accent}</span></h1>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner-static.svg">
+    <img class="banner" src="brand/banner.svg" alt="{title} banner">
+  </picture>
+  <h1 aria-label="{title}">{lead}<span>{accent}</span></h1>
   <p class="tag">{tagline_fa} · {tagline_en}</p>
   <div class="defs">
     <p>{definition_en}</p>
@@ -335,6 +354,7 @@ def site_page(root: Path) -> str:
                 ("", "GitHub repository"),
                 ("/blob/main/README.md", "README"),
                 ("/blob/main/README.fa.md", "README (فارسی)"),
+                ("/blob/main/docs/FAQ.md", "FAQ"),
                 ("/blob/main/LICENSE", "MIT license"),
             )
         )

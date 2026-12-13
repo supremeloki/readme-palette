@@ -31,6 +31,7 @@ FILES = (
     "palette/brand.py",
     "palette/contract.py",
     "docs/brand/banner.svg",
+    "docs/brand/banner-static.svg",
     "docs/brand/social.svg",
     "docs/brand/social.png",
     "docs/brand/hero.jpg",
@@ -189,6 +190,21 @@ class AssetTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(site.returncode, 0, site.stdout + site.stderr)
+
+    def test_the_page_offers_a_still_banner_and_a_keyboard_path(self):
+        # A media query cannot reach inside an SVG loaded by <img>, so the page
+        # ships a second, motionless banner and lets <picture> choose it.
+        page = brand.site_page(ROOT)
+        self.assertIn('media="(prefers-reduced-motion: reduce)"', page)
+        self.assertIn('srcset="brand/banner-static.svg"', page)
+        self.assertIn('class="skip" href="#content"', page)
+        self.assertIn('id="content"', page)
+        self.assertIn("a:focus-visible", page)
+        self.assertIn("aria-label=", page)
+        static = (ROOT / "docs/brand/banner-static.svg").read_text(encoding="utf-8")
+        self.assertNotIn("<animate", static)
+        tokens, project = brand.load(ROOT)
+        self.assertEqual(static, brand.motion(brand.banner_svg(ROOT, tokens, project)))
 
     def test_the_link_card_is_a_raster_a_scraper_accepts(self):
         # An SVG og:image is ignored by the scrapers behind every link preview;

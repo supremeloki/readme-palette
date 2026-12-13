@@ -79,6 +79,18 @@ class CommandLineTests(unittest.TestCase):
         self.assertFalse(report["ok"])
         self.assertTrue(any("badge says" in problem for problem in report["problems"]), report)
 
+    def test_the_cli_answers_its_own_version_without_a_repository(self):
+        done = subprocess.run(
+            [sys.executable, str(CLI), "--version"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(
+            done.stdout.strip(),
+            "readme-palette " + (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        )
+
     def test_a_missing_page_exits_two_and_says_which_file(self):
         with tempfile.TemporaryDirectory() as folder:
             done = subprocess.run(
