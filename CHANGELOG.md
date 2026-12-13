@@ -7,6 +7,16 @@ must equal `VERSION`, and the suite fails when it does not.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
+### Changed
+
+- The project is presented as one 1.0.0 release again: `VERSION`, both front
+  pages, the banners and the release tag name the same number, and `v1.0.0`
+  points at this commit. Nothing is deleted: the entries below, the tags
+  `v1.3.0` and `v1.4.0` and their release pages stay as the record of the
+  builds that led here.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
