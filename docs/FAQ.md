@@ -34,19 +34,19 @@ methods of a class that inherits `TestCase` count, and so do `async` methods of
 such a class. A helper named `test_count()` in a import-time file will not move
 the number; a stray `class Foo(SomeTestCase)` will.
 
-## Why is there no `pip install`?
+## Do I have to install it?
 
-The kit is copied into a repository, not imported by one: the versions you ship
-are the ones under your control, and there is no dependency to resolve. Two
-commands are the whole workflow:
+No. Copying is the supported path: the scaffold writes the files into your
+repository and nothing is resolved at run time. The wheel exists for a
+repository that already carries `palette/` and wants the commands on the PATH:
 
 ```bash
-python palette/scaffold.py --target ../your-repo --name your-repo --lead Re --accent Po
-python palette/contract.py --root .
+pipx install "git+https://github.com/supremeloki/readme-palette"
+readme-contract --root .
 ```
 
-If you want the check in a hook, `.pre-commit-hooks.yaml` is there for a
-repository that already has `palette/`.
+Installed or copied, the rules are the same code. The package ships the tokens,
+the fonts and the three commands; it does not ship your pages.
 
 ## The banner still animates after I asked for less motion
 

@@ -1,6 +1,6 @@
 # Contributing
 
-The kit is small on purpose: four Python files, one token file, two pages and one
+The kit is small on purpose: five Python files, one token file, two pages and one
 test that ships to every repository. Keep it that way.
 
 ## Before you open a pull request

@@ -3,3 +3,6 @@ __pycache__/
 .coverage
 htmlcov/
 .ruff_cache/
+build/
+dist/
+*.egg-info/

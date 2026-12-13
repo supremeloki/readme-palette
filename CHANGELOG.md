@@ -7,6 +7,22 @@ must equal `VERSION`, and the suite fails when it does not.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-13
+
+### Added
+
+- A real install path: `pipx install "git+https://github.com/supremeloki/readme-palette"`
+  puts `readme-contract`, `readme-brand` and `readme-scaffold` on the PATH. The
+  wheel carries the tokens, the fonts and the three commands; `--version` reads
+  the package metadata when there is no checkout to read.
+- `docs/brand/site.png`, a screenshot of the showcase page, on both front pages.
+- Two tests: the emblem can be an image or absent, and the packaging metadata
+  names the three commands.
+
+### Changed
+
+- The suite is 33 tests; the coverage of `palette/` is 90%.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added
@@ -115,7 +131,8 @@ must equal `VERSION`, and the suite fails when it does not.
 - A scaffold that stamps all of it into another repository with one command.
 - GitHub Actions from Python 3.10 to 3.13 and an MIT licence.
 
-[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/supremeloki/readme-palette/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.4.0
 [1.3.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.3.0
 [1.2.1]: https://github.com/supremeloki/readme-palette/releases/tag/v1.2.1
 [1.2.0]: https://github.com/supremeloki/readme-palette/releases/tag/v1.2.0

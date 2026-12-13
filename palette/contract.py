@@ -42,8 +42,16 @@ def latin(markup: str) -> str:
 
 
 def kit_version() -> str:
-    """The version of the kit on disk, not of the repository being checked."""
-    return (HERE.parent / "VERSION").read_text(encoding="utf-8").strip()
+    """The version of the kit on disk, or of the installed package."""
+    local = HERE.parent / "VERSION"
+    if local.is_file():
+        return local.read_text(encoding="utf-8").strip()
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        return version("readme-palette")
+    except PackageNotFoundError:
+        return "unknown"
 
 
 def fenced(markup: str) -> list[tuple[str, str]]:

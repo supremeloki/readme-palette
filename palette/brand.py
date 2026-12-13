@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import base64
 import json
-import math
 import re
 import tempfile
 import xml.etree.ElementTree as ET  # nosec B405 - parses our own markup only
@@ -89,15 +88,6 @@ def defs(colors: dict[str, str], step: int) -> str:
     </pattern>
   </defs>
 """
-
-
-def wave(width: int, mid: float, amplitude: float, wavelength: float, phase: float) -> str:
-    points: list[str] = []
-    for x in range(0, width + 1, 4):
-        envelope = math.exp(-(((x - width / 2) / (width * 0.32)) ** 2))
-        y = mid + amplitude * envelope * math.sin((x - width / 2) / wavelength + phase)
-        points.append(f"{x} {y:.1f}")
-    return "M " + " L ".join(points)
 
 
 def traces(width: int, colors: dict[str, str], animated: bool) -> str:

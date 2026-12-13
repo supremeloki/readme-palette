@@ -191,6 +191,18 @@ class AssetTests(unittest.TestCase):
         )
         self.assertEqual(site.returncode, 0, site.stdout + site.stderr)
 
+    def test_the_emblem_can_be_an_image_or_nothing(self):
+        tokens, project = brand.load(ROOT)
+        mark = dict(project.get("emblem") or {})
+        mark.update({"mode": "image", "path": "docs/brand/about.jpg"})
+        project["emblem"] = mark
+        with_image = brand.banner_svg(ROOT, tokens, project)
+        self.assertIn("data:image/jpeg;base64,", with_image)
+        mark["mode"] = "none"
+        project["emblem"] = mark
+        absent = brand.banner_svg(ROOT, tokens, project)
+        self.assertNotIn("<image ", absent)
+
     def test_the_page_offers_a_still_banner_and_a_keyboard_path(self):
         # A media query cannot reach inside an SVG loaded by <img>, so the page
         # ships a second, motionless banner and lets <picture> choose it.

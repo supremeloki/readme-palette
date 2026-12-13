@@ -1,10 +1,45 @@
-# Configuration only: the kit is copied into a repository, not installed.
-# `palette/` is importable as a plain folder, so there is no build step.
+# The kit is copied into a repository, and it is also installable: the wheel
+# ships the three commands so a repository that already has `palette/` can run
+# the contract from a hook without a path.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readme-palette"
+description = "One README format for every repository: a banner, a status table, eight sections, a Persian mirror and a contract test that fails when the page drifts."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "S. Mohammad Masoumi", email = "mk18.dev@gmail.com" }]
+dynamic = ["version"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://supremeloki.github.io/readme-palette/"
+Repository = "https://github.com/supremeloki/readme-palette"
+Changelog = "https://github.com/supremeloki/readme-palette/blob/main/CHANGELOG.md"
+
+[project.scripts]
+readme-contract = "palette.contract:main"
+readme-brand = "palette.brand:main"
+readme-scaffold = "palette.scaffold:main"
+
+[tool.setuptools]
+packages = ["palette"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.package-data]
+palette = ["tokens.json", "project.json", "fonts/*"]
 
 [tool.ruff]
 line-length = 120
 target-version = "py310"
-extend-exclude = ["template"]
+extend-exclude = ["template", "build", "dist", "*.egg-info"]
 src = ["palette", "tests"]
 
 [tool.ruff.lint]

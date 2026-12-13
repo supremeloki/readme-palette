@@ -45,6 +45,22 @@ class TokenTests(unittest.TestCase):
         self.assertGreaterEqual(len(tokens["banned"]), 5)
         self.assertTrue(all(word.strip() for word in tokens["banned"]))
 
+    def test_the_kit_is_installable_and_names_three_commands(self):
+        # The copy-in workflow does not need a wheel, but a repository that has
+        # already stamped `palette/` can install the three commands and call them
+        # from a hook. The metadata is read as text so Python 3.10 needs no toml
+        # parser.
+        self.assertTrue((ROOT / "palette" / "__init__.py").is_file())
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn("[project.scripts]", pyproject)
+        for command, target in (
+            ("readme-contract", "palette.contract:main"),
+            ("readme-brand", "palette.brand:main"),
+            ("readme-scaffold", "palette.scaffold:main"),
+        ):
+            self.assertIn(f'{command} = "{target}"', pyproject)
+        self.assertIn('packages = ["palette"]', pyproject)
+
 
 if __name__ == "__main__":
     unittest.main()
