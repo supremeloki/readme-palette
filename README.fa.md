@@ -134,5 +134,5 @@ python palette/contract.py --root .
 </p>
 
 <p align="center">
-  📮 <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 یکی از مخزن‌های MK18.Dev
+  📮 <a href="https://buymeacoffee.com/mk18dev">Buy me a coffee</a> · <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 یکی از مخزن‌های MK18.Dev
 </p>

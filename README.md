@@ -134,5 +134,5 @@ Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Moha
 </p>
 
 <p align="center">
-  📮 <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 part of the MK18.Dev shelf
+  📮 <a href="https://buymeacoffee.com/mk18dev">Buy me a coffee</a> · <a href="mailto:mk18.dev@gmail.com">mk18.dev@gmail.com</a> · 🧰 part of the MK18.Dev shelf
 </p>

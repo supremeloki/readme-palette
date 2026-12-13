@@ -348,6 +348,10 @@ def site_page(root: Path) -> str:
                 ("/blob/main/LICENSE", "MIT license"),
             )
         )
+    support = str(project.get("support", "")).strip()
+    if support:
+        line = f'    <a href="{escape_html(support)}">Buy me a coffee</a>'
+        links = f"{links}\n{line}" if links else line
     favicon = (
         "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
         f"%3Crect width='32' height='32' rx='8' fill='%23{str(palette['ink']['hex']).lstrip('#')}'/%3E"
