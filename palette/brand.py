@@ -252,8 +252,7 @@ SITE_TEMPLATE = """<!doctype html>
 <meta property="og:site_name" content="{title}">
 <meta property="og:title" content="{title} · {tagline_en}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="{og_image}">
-<meta name="twitter:card" content="summary_large_image">
+{og_image}<meta name="twitter:card" content="summary_large_image">
 <title>{title} · {tagline_en}</title>
 <style>
   :root {{
@@ -345,11 +344,16 @@ def site_page(root: Path) -> str:
         f"%3Ctext x='16' y='23' font-size='19' font-weight='700' text-anchor='middle' "
         f"fill='%23{str(palette['signal']['hex']).lstrip('#')}'%3ER%3C/text%3E%3C/svg%3E"
     )
+    card = root / "docs" / "brand" / "social.png"
+    og_image = ""
+    if card.is_file():
+        where = f"{home}/raw/main/docs/brand/social.png" if home else "brand/social.png"
+        og_image = f'<meta property="og:image" content="{escape_html(where)}">\n'
     return SITE_TEMPLATE.format(
         favicon=favicon,
         title=escape_html(f"{wordmark['lead']} {wordmark['accent']}"),
         description=escape_html(str(voice["definition_en"])),
-        og_image=escape_html(f"{home}/raw/main/docs/brand/banner.svg" if home else "brand/banner.svg"),
+        og_image=og_image,
         lead=escape_html(str(wordmark["lead"])),
         accent=escape_html(str(wordmark["accent"])),
         tagline_en=escape_html(str(voice["banner_en"])),

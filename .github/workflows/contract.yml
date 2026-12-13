@@ -44,7 +44,7 @@ jobs:
       - name: Run the contract suite with coverage
         run: python -m coverage run --source=palette -m unittest discover -s tests -t tests -v
       - name: Report coverage
-        run: python -m coverage report --fail-under=85
+        run: python -m coverage report --fail-under=88
 
   lint:
     name: lint

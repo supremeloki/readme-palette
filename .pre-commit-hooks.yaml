@@ -1,0 +1,17 @@
+# Use this repository as a pre-commit hook after the kit has been stamped in:
+#
+#   repos:
+#     - repo: https://github.com/supremeloki/readme-palette
+#       rev: v1.2.1
+#       hooks:
+#         - id: readme-contract
+#
+# The hook reads the pages in the repository it runs in, so it needs the
+# `palette/` folder that the scaffold writes there.
+- id: readme-contract
+  name: readme-palette contract
+  description: Fail when either page has drifted from the tree that describes it.
+  entry: python palette/contract.py --root .
+  language: system
+  pass_filenames: false
+  always_run: true

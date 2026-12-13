@@ -1,7 +1,7 @@
 # Contributing
 
-The kit is small on purpose: four Python files, one token file, two pages and two
-tests that ship to every repository. Keep it that way.
+The kit is small on purpose: four Python files, one token file, two pages and one
+test that ships to every repository. Keep it that way.
 
 ## Before you open a pull request
 
@@ -13,6 +13,17 @@ python -m ruff check .
 
 All three must pass. The suite and the command line run the same rules; the
 first is the gate, the second is the same answer for a hook.
+
+`.pre-commit-hooks.yaml` wires that command into `pre-commit` for a repository
+the kit has been stamped into:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+The hook has no `files` pattern and always runs: a page drifting from the tree is
+not a change to one file, and the check is fast.
 
 ## The one rule
 

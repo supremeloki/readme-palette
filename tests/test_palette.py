@@ -32,6 +32,7 @@ FILES = (
     "palette/contract.py",
     "docs/brand/banner.svg",
     "docs/brand/social.svg",
+    "docs/brand/social.png",
     "docs/brand/hero.jpg",
     "docs/brand/about.jpg",
 )
@@ -188,6 +189,17 @@ class AssetTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(site.returncode, 0, site.stdout + site.stderr)
+
+    def test_the_link_card_is_a_raster_a_scraper_accepts(self):
+        # An SVG og:image is ignored by the scrapers behind every link preview;
+        # the committed PNG is what they read, so its size must be the 1200x630
+        # the card is drawn at and the page must point at it.
+        data = (ROOT / "docs/brand/social.png").read_bytes()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), (1200, 630))
+        page = brand.site_page(ROOT)
+        self.assertIn('property="og:image"', page)
+        self.assertIn("docs/brand/social.png", page)
 
     def test_the_writer_lands_both_svgs_and_the_page(self):
         with tempfile.TemporaryDirectory() as folder:

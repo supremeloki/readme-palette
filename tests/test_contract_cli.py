@@ -60,6 +60,35 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(dirty.returncode, 1, dirty.stdout + dirty.stderr)
         self.assertIn("Status row says", dirty.stdout)
 
+    def test_the_json_answer_carries_the_problems_and_exits_one(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "repo"
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
+            page = (copy / "README.md").read_text(encoding="utf-8")
+            actual = Contract(root=copy).counted()
+            (copy / "README.md").write_text(
+                page.replace(f"badge/tests-{actual}-", f"badge/tests-{actual + 5}-"), encoding="utf-8"
+            )
+            dirty = subprocess.run(
+                [sys.executable, str(CLI), "--root", str(copy), "--json"],
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(dirty.returncode, 1, dirty.stdout + dirty.stderr)
+        report = json.loads(dirty.stdout)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("badge says" in problem for problem in report["problems"]), report)
+
+    def test_a_missing_page_exits_two_and_says_which_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            done = subprocess.run(
+                [sys.executable, str(CLI), "--root", folder],
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(done.returncode, 2, done.stdout + done.stderr)
+        self.assertIn("missing", done.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,27 @@ must equal `VERSION`, and the suite fails when it does not.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-13
+
+### Fixed
+
+- The showcase page pointed `og:image` at an SVG, which the scrapers behind
+  every link preview ignore. `python palette/brand.py --social
+  docs/brand/social.png` now rasterises the same card to a 1200×630 PNG and the
+  page points at that.
+- The command line is tested on both remaining exit codes: `1` with `--json`
+  and the problems listed, and `2` naming the missing file.
+
+### Added
+
+- `.pre-commit-hooks.yaml`, so the contract runs as a pre-commit hook.
+- `.github/CODEOWNERS`.
+
+### Changed
+
+- The coverage gate is 88%, and the suite covers the JSON failure path and the
+  missing-page path. 29 tests.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added

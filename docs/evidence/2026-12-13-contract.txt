@@ -1,20 +1,20 @@
-readme-palette 1.2.0 - contract run 2026-12-13
+readme-palette 1.2.1 - contract run 2026-12-13
 
 $ python -m unittest discover -s tests -t tests
-..........................
+.............................
 ----------------------------------------------------------------------
-Ran 26 tests in 17.636s
+Ran 29 tests in 15.414s
 
 OK
 
 $ python palette/contract.py --root .
-OK: 26 tests, version 1.2.0
+OK: 29 tests, version 1.2.1
 
 $ python palette/contract.py --root . --json
 {
-  "root": "C:\\Users\\Notebook\\OpenBot\\Agents\\agent-e4d87320-ac18-4b18-bd96-a1ed5789780a\\work\\readme-palette",
-  "version": "1.2.0",
-  "tests": 26,
+  "root": ".",
+  "version": "1.2.1",
+  "tests": 29,
   "ok": true,
   "problems": []
 }
@@ -22,13 +22,13 @@ $ python palette/contract.py --root . --json
 $ python -m ruff check .
 All checks passed!
 
-$ python -m coverage report --fail-under=85
+$ python -m coverage report --fail-under=88
 Name                  Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------------------
-palette\brand.py        130     15     22      5    86%   37, 94-99, 132-135, 140, 233-234, 332->342, 429
+palette\brand.py        135     15     24      6    86%   37, 94-99, 132-135, 140, 233-234, 331->341, 349->352, 433
 palette\contract.py     127      6     66      7    93%   92, 118, 124, 143, 168, 194->189, 244
 -----------------------------------------------------------------
-TOTAL                   257     21     88     12    90%
+TOTAL                   262     21     90     13    90%
 
 $ python palette/brand.py --root . --site-check
 docs/index.html matches the tokens

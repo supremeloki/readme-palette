@@ -8,8 +8,8 @@
 
 *One README format for every repository* · **هر عدد باید از فایل بیاید**
 
-[![version](https://img.shields.io/badge/version-1.2.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.2.0)
-![tests](https://img.shields.io/badge/tests-26-23D4D4?style=flat-square)
+[![version](https://img.shields.io/badge/version-1.2.1-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.2.1)
+![tests](https://img.shields.io/badge/tests-29-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-8C9B9F?style=flat-square)
@@ -25,8 +25,8 @@ A README rots in one way: the page says a number the code stopped moving. This k
 
 | | | |
 |---|---|---|
-| 📦 Version | `1.2.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.2.0-23D4D4?style=flat-square) |
-| 🧪 Tests | 26 tests, all passing | ![t](https://img.shields.io/badge/tests-26%20green-23D4D4?style=flat-square) |
+| 📦 Version | `1.2.1`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.2.1-23D4D4?style=flat-square) |
+| 🧪 Tests | 29 tests, all passing | ![t](https://img.shields.io/badge/tests-29%20green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `tests/` folder; the scaffold writes `VERSION` | no network, no account, no database |
@@ -107,7 +107,7 @@ python -m unittest discover -s tests -t tests
 python palette/contract.py --root .
 ```
 
-🧪 Twenty-six tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names; the writer lands the two SVGs and the page it renders from them; the shipped [`tests/test_readme.py`](tests/test_readme.py) passes here before it is copied into another repository; the contract answers from the command line and as one JSON object, with exit code 1 on a stale count; the token file keeps four colours, eight sections in order and four asset paths that exist; and the newest dated entry in [`CHANGELOG.md`](CHANGELOG.md) is the version in `VERSION`.
+🧪 Twenty-nine tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names; the writer lands the two SVGs and the page it renders from them; the shipped [`tests/test_readme.py`](tests/test_readme.py) passes here before it is copied into another repository; the contract answers from the command line and as one JSON object, with exit code 1 on a stale count and 2 on a missing page; the committed link card is a 1200×630 PNG that the page points at; the token file keeps four colours, eight sections in order and four asset paths that exist; and the newest dated entry in [`CHANGELOG.md`](CHANGELOG.md) is the version in `VERSION`.
 
 ## ⭐ Star history
 
@@ -117,7 +117,7 @@ The chart is drawn by [star-history.com](https://star-history.com) from the repo
 
 ## 📄 License
 
-Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Mohammad Masoumi. Tags are `v1.0.0`, `v1.1.0`, `v1.1.1` and `v1.2.0`; the version badge points at the current [release](https://github.com/supremeloki/readme-palette/releases), changes are listed in [`CHANGELOG.md`](CHANGELOG.md), the commands a pull request must pass are in [`CONTRIBUTING.md`](CONTRIBUTING.md), and a security report goes to [`SECURITY.md`](SECURITY.md). Copy the files, rename the sections, keep the contract; that is the whole point.
+Released under the MIT license: see [`LICENSE`](LICENSE). Copyright 2026 S. Mohammad Masoumi. Tags are `v1.0.0`, `v1.1.0`, `v1.1.1`, `v1.2.0` and `v1.2.1`; the version badge points at the current [release](https://github.com/supremeloki/readme-palette/releases), changes are listed in [`CHANGELOG.md`](CHANGELOG.md), the commands a pull request must pass are in [`CONTRIBUTING.md`](CONTRIBUTING.md), and a security report goes to [`SECURITY.md`](SECURITY.md). Copy the files, rename the sections, keep the contract; that is the whole point.
 
 <p align="center">
   <img src="docs/brand/hero.jpg" alt="MK18.Dev maker mark">
