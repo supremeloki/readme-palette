@@ -50,7 +50,7 @@ the fonts and the three commands; it does not ship your pages.
 
 ## The banner still animates after I asked for less motion
 
-The showcase page ships two banners and `<picture>` picks the motionless one
+The showcase pages ship two banners and `<picture>` picks the motionless one
 when `prefers-reduced-motion: reduce` matches. A README on GitHub embeds the
 animated SVG directly and has no such switch; the animation there is decorative
 and the contract does not check it.

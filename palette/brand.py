@@ -242,43 +242,48 @@ def write_assets(root: Path) -> tuple[Path, Path]:
 
 
 SITE_TEMPLATE = """<!doctype html>
-<html lang="en">
+<html lang="{html_lang}" dir="{dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="{favicon}">
 <meta name="description" content="{description}">
 <meta name="theme-color" content="{ink}">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{title}">
-<meta property="og:title" content="{title} · {tagline_en}">
+<meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{description}">
-{og_image}<meta name="twitter:card" content="summary_large_image">
-<title>{title} · {tagline_en}</title>
+{og_url}{og_image}<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="{en_href}">
+<link rel="alternate" hreflang="fa" href="{fa_href}">
+<title>{title}</title>
 <style>
   :root {{
     --ink: {ink};
     --paper: {paper};
     --signal: {signal};
     --muted: {muted};
+    --on-signal: {ink};
   }}
   * {{ box-sizing: border-box; }}
   body {{
     margin: 0;
     background: var(--ink);
     color: var(--paper);
-    font-family: {latin};
+    font-family: {body_font};
     line-height: 1.6;
   }}
-  main {{ width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 56px 0 72px; }}
+  main {{ width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0 72px; }}
+  .lang {{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0 0 24px; font-size: 0.9rem; color: var(--muted); }}
+  .lang a {{ text-decoration: none; }}
+  .lang [aria-current="page"] {{ color: var(--paper); font-weight: 600; }}
   img.banner {{ display: block; width: 100%; height: auto; border-radius: 14px; }}
   h1 {{ margin: 40px 0 8px; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }}
   h1 span {{ color: var(--signal); }}
   .tag {{ margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; }}
   .defs {{ display: grid; gap: 18px; margin: 0 0 40px; }}
   .defs p {{ margin: 0; }}
-  .defs .fa {{ direction: rtl; text-align: right; font-family: {fa}; }}
   h2 {{ margin: 0 0 14px; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }}
   .swatches {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 44px; }}
   .swatch {{ border: 1px solid rgb(247 247 247 / 12%); border-radius: 10px; overflow: hidden; }}
@@ -289,26 +294,31 @@ SITE_TEMPLATE = """<!doctype html>
   a {{ color: var(--signal); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
   a:focus-visible {{ outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 4px; text-decoration: underline; }}
-  .skip {{ position: absolute; left: -9999px; top: 12px; background: var(--signal); color: var(--ink); padding: 10px 14px; border-radius: 8px; font-weight: 600; }}
+  .skip {{ position: absolute; left: -9999px; top: 12px; background: var(--signal); color: var(--on-signal); padding: 10px 14px; border-radius: 8px; font-weight: 600; }}
   .skip:focus-visible {{ left: 12px; }}
   .version {{ color: var(--muted); }}
   @media (max-width: 560px) {{ .swatches {{ grid-template-columns: repeat(2, 1fr); }} }}
+  @media (prefers-color-scheme: light) {{
+    :root {{ --ink: {paper}; --paper: {ink}; --muted: #4C5B5F; }}
+    .swatch, footer {{ border-color: rgb(2 8 10 / 14%); }}
+    .skip {{ --on-signal: {ink}; }}
+  }}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">{skip}</a>
 <main id="content">
+  <nav class="lang" aria-label="{lang_label}">{lang_nav}</nav>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner-static.svg">
-    <img class="banner" src="brand/banner.svg" alt="{title} banner">
+    <source media="(prefers-reduced-motion: reduce)" srcset="{base}brand/banner-static.svg">
+    <img class="banner" src="{base}brand/banner.svg" alt="{title} banner">
   </picture>
   <h1 aria-label="{title}">{lead}<span>{accent}</span></h1>
-  <p class="tag">{tagline_fa} · {tagline_en}</p>
+  <p class="tag">{tagline}</p>
   <div class="defs">
-    <p>{definition_en}</p>
-    <p class="fa" lang="fa" dir="rtl">{definition_fa}</p>
+    <p>{definition}</p>
   </div>
-  <h2>Palette</h2>
+  <h2>{palette_label}</h2>
   <div class="swatches">
 {swatches}
   </div>
@@ -322,12 +332,18 @@ SITE_TEMPLATE = """<!doctype html>
 """
 
 
-def site_page(root: Path) -> str:
-    """The small showcase page that GitHub Pages serves, built from the tokens."""
+def site_page(root: Path, lang: str = "en") -> str:
+    """The showcase page in one language, built from the tokens.
+
+    English is docs/index.html and Persian is docs/fa/index.html: each page
+    carries one language, its own direction and a link to its mirror.
+    """
     tokens, project = load(root)
     palette = tokens["palette"]
     voice = project["voice"]
     wordmark = project["wordmark"]
+    fa = lang == "fa"
+    base = "../" if fa else ""
     swatches = "\n".join(
         '    <div class="swatch"><div class="chip" style="background:{hex}"></div>'
         '<div class="meta"><b>{name}</b>{hex}</div></div>'.format(
@@ -338,15 +354,16 @@ def site_page(root: Path) -> str:
     home = str(project.get("home", "")).rstrip("/")
     links = ""
     if home:
+        rows = (
+            ("", "GitHub repository", "مخزن در گیت‌هاب"),
+            ("/blob/main/README.md", "README", "ریدمی"),
+            ("/blob/main/README.fa.md", "README (فارسی)", "README (English)"),
+            ("/blob/main/docs/FAQ.md", "FAQ", "پرسش‌های متداول"),
+            ("/blob/main/LICENSE", "MIT license", "مجوز MIT"),
+        )
         links = "\n".join(
-            f'    <a href="{escape_html(home + path)}">{label}</a>'
-            for path, label in (
-                ("", "GitHub repository"),
-                ("/blob/main/README.md", "README"),
-                ("/blob/main/README.fa.md", "README (فارسی)"),
-                ("/blob/main/docs/FAQ.md", "FAQ"),
-                ("/blob/main/LICENSE", "MIT license"),
-            )
+            f'    <a href="{escape_html(home + path)}">{label_fa if fa else label_en}</a>'
+            for path, label_en, label_fa in rows
         )
     support = str(project.get("support", "")).strip()
     if support:
@@ -356,9 +373,10 @@ def site_page(root: Path) -> str:
             f"&slug={escape_html(slug)}&button_colour=23D4D4&font_colour=02080A"
             "&font_family=Poppins&outline_colour=02080A&coffee_colour=ffffff"
         )
+        alt = "حمایت با خرید یک قهوه" if fa else "Buy me a coffee"
         line = (
             f'    <a class="support" href="{escape_html(support)}">'
-            f'<img src="{sticker}" alt="Buy me a coffee" height="36"></a>'
+            f'<img src="{sticker}" alt="{alt}" height="36"></a>'
         )
         links = f"{links}\n{line}" if links else line
     favicon = (
@@ -370,27 +388,59 @@ def site_page(root: Path) -> str:
     card = root / "docs" / "brand" / "social.png"
     og_image = ""
     if card.is_file():
-        where = f"{home}/raw/main/docs/brand/social.png" if home else "brand/social.png"
+        where = f"{home}/raw/main/docs/brand/social.png" if home else f"{base}brand/social.png"
         og_image = f'<meta property="og:image" content="{escape_html(where)}">\n'
+    site = str(project.get("site", "")).rstrip("/")
+    og_url = ""
+    if site:
+        og_url = f'<meta property="og:url" content="{escape_html(site + ("/fa/" if fa else "/"))}">\n'
+    if site:
+        en_href, fa_href = f"{site}/", f"{site}/fa/"
+    else:
+        en_href, fa_href = ("../", "../fa/") if fa else ("index.html", "fa/")
+    if fa:
+        title = f"{wordmark['lead']} {wordmark['accent']} · {voice['subtitle_fa']}"
+        tagline = str(voice["subtitle_fa"])
+        definition = str(voice["definition_fa"])
+        lang_nav = (
+            '<a href="../" hreflang="en" lang="en">English</a>'
+            ' <span aria-hidden="true">·</span> <span aria-current="page">فارسی</span>'
+        )
+    else:
+        title = f"{wordmark['lead']} {wordmark['accent']} · {voice['banner_en']}"
+        tagline = str(voice["banner_en"])
+        definition = str(voice["definition_en"])
+        lang_nav = (
+            '<span aria-current="page">English</span> <span aria-hidden="true">·</span>'
+            ' <a href="fa/" hreflang="fa" lang="fa">فارسی</a>'
+        )
     return SITE_TEMPLATE.format(
         favicon=favicon,
-        title=escape_html(f"{wordmark['lead']} {wordmark['accent']}"),
-        description=escape_html(str(voice["definition_en"])),
+        html_lang="fa" if fa else "en",
+        dir="rtl" if fa else "ltr",
+        title=escape_html(title),
+        description=escape_html(definition),
+        og_title=escape_html(title),
+        og_url=og_url,
         og_image=og_image,
+        en_href=escape_html(en_href),
+        fa_href=escape_html(fa_href),
         lead=escape_html(str(wordmark["lead"])),
         accent=escape_html(str(wordmark["accent"])),
-        tagline_en=escape_html(str(voice["banner_en"])),
-        tagline_fa=escape_html(str(voice["subtitle_fa"])),
-        definition_en=escape_html(str(voice["definition_en"])),
-        definition_fa=escape_html(str(voice["definition_fa"])),
+        skip="پرش به محتوای اصلی" if fa else "Skip to content",
+        lang_label="زبان" if fa else "Language",
+        lang_nav=lang_nav,
+        base=base,
+        tagline=escape_html(tagline),
+        definition=escape_html(definition),
+        palette_label="پالت" if fa else "Palette",
+        swatches=swatches,
+        links=links,
         ink=palette["ink"]["hex"],
         paper=palette["paper"]["hex"],
         signal=palette["signal"]["hex"],
         muted=palette["muted"]["hex"],
-        latin=", ".join(tokens["font"]["latin"]),
-        fa=", ".join(tokens["font"]["fa"]),
-        swatches=swatches,
-        links=links,
+        body_font=", ".join(tokens["font"]["fa"]) if fa else ", ".join(tokens["font"]["latin"]),
         version=version(root, tokens),
     )
 
@@ -423,23 +473,30 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover  (the suite 
     parser.add_argument("--root", default=str(HERE.parent), help="repository that holds palette/ and VERSION")
     parser.add_argument("--png", metavar="PATH", help="also write a preview PNG of the banner")
     parser.add_argument("--social", metavar="PATH", help="also write a preview PNG of the link card")
-    parser.add_argument("--site", action="store_true", help="write docs/index.html for GitHub Pages")
-    parser.add_argument("--site-check", action="store_true", help="exit 1 if docs/index.html is stale")
+    parser.add_argument("--site", action="store_true", help="write both showcase pages for GitHub Pages")
+    parser.add_argument("--site-check", action="store_true", help="exit 1 if either showcase page is stale")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     if args.site or args.site_check:
-        page = site_page(root)
-        target = root / "docs" / "index.html"
+        pages = {
+            root / "docs" / "index.html": site_page(root, "en"),
+            root / "docs" / "fa" / "index.html": site_page(root, "fa"),
+        }
         if args.site_check:
-            current = target.read_text(encoding="utf-8") if target.exists() else ""
-            if current != page:
-                print("docs/index.html is stale; run python palette/brand.py --site")
+            stale = [
+                target for target, page in pages.items()
+                if (target.read_text(encoding="utf-8") if target.exists() else "") != page
+            ]
+            if stale:
+                for target in stale:
+                    print(f"{target.relative_to(root)} is stale; run python palette/brand.py --site")
                 return 1
-            print("docs/index.html matches the tokens")
+            print("both showcase pages match the tokens")
             return 0
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(page, encoding="utf-8", newline="\n")
-        print(f"wrote {target.relative_to(root)}")
+        for target, page in pages.items():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(page, encoding="utf-8", newline="\n")
+            print(f"wrote {target.relative_to(root)}")
         return 0
     banner, social = write_assets(root)
     print(f"wrote {banner.relative_to(root)}")

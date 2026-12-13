@@ -55,7 +55,8 @@ python palette/brand.py --root . --site
 python palette/brand.py --root . --site-check
 ```
 
-The committed SVGs and `docs/index.html` must equal that output; the suite
+The committed SVGs and both showcase pages (`docs/index.html` and
+`docs/fa/index.html`) must equal that output; the suite
 compares them.
 
 ## Bumping a version

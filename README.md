@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="docs/brand/banner.svg" alt="Readme Palette - هر عدد باید از فایل بیاید">
+  <img src="docs/brand/banner.svg" alt="Readme Palette - one format for every repository">
 </p>
 
 <div align="center">
 
 # Readme Palette
 
-*One README format for every repository* · **هر عدد باید از فایل بیاید**
+*One README format for every repository*
+
+[English](README.md) · [فارسی](README.fa.md)
 
 [![version](https://img.shields.io/badge/version-1.0.0-23D4D4?style=flat-square)](https://github.com/supremeloki/readme-palette/releases/tag/v1.0.0)
-![tests](https://img.shields.io/badge/tests-33-23D4D4?style=flat-square)
+![tests](https://img.shields.io/badge/tests-36-23D4D4?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.10%2B-23D4D4?style=flat-square)
 ![dependencies](https://img.shields.io/badge/dependencies-0-8C9B9F?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-8C9B9F?style=flat-square)
 [![contract](https://github.com/supremeloki/readme-palette/actions/workflows/contract.yml/badge.svg)](https://github.com/supremeloki/readme-palette/actions/workflows/contract.yml)
 
 </div>
-
-یک قالب ریدمی برای همهٔ مخزن‌ها: بنر، جدول وضعیت، نه سرفصل، آینهٔ فارسی و تستی که وقتی صفحه از کد عقب بیفتد می‌شکند.
 
 A README rots in one way: the page says a number the code stopped moving. This kit gives every repository the same sections, one token file that decides the look, and a contract test that fails when the version, the test count, the heading order, a shell block, a link, a badge, an asset or a commit reference drifts. Nothing here writes your prose. It only refuses to let the page lie about the tree.
 
@@ -26,7 +26,7 @@ A README rots in one way: the page says a number the code stopped moving. This k
 | | | |
 |---|---|---|
 | 📦 Version | `1.0.0`, the value in [`VERSION`](VERSION) | ![v](https://img.shields.io/badge/-1.0.0-23D4D4?style=flat-square) |
-| 🧪 Tests | 33 tests, all passing | ![t](https://img.shields.io/badge/tests-33%20green-23D4D4?style=flat-square) |
+| 🧪 Tests | 36 tests, all passing | ![t](https://img.shields.io/badge/tests-36%20green-23D4D4?style=flat-square) |
 | 🐍 Runtime | Python 3.10 or newer, standard library only | zero dependencies |
 | ⚡ Entry point | `python palette/scaffold.py --target ../repo --name repo --lead Re --accent Po` | one command |
 | 📥 Input | a repository with a `tests/` folder; the scaffold writes `VERSION` | no network, no account, no database |
@@ -53,7 +53,7 @@ Four files and one test. [`palette/tokens.json`](palette/tokens.json) holds the 
 
 That refusal was the first bug this repository found in its own earlier draft: a loose substring check passed a wrong table cell because the correct number was three paragraphs below.
 
-The kit is measured against three existing README projects in [`docs/PRIOR-ART.md`](docs/PRIOR-ART.md): a specification, a visual template and a generator, none of which checks a page after it has been written.
+The kit is measured against three existing README projects in [`docs/PRIOR-ART.md`](docs/PRIOR-ART.md): a specification, a visual template and a generator, none of which checks a page after it has been written. To move an existing page onto the format without losing its prose, follow [`docs/MIGRATION.md`](docs/MIGRATION.md).
 
 🎞 The banner is drawn, not photographed: the circuit dashes keep walking, the glow breathes and a soft scan crosses the field, all as SMIL inside the SVG, so it moves even when GitHub serves it as a plain image. The two faces are subset to the glyphs it draws (6 KB and 8 KB) and embedded as data URIs, so the type is the same on a machine that has neither font.
 
@@ -119,7 +119,7 @@ python -m unittest discover -s tests -t tests
 python palette/contract.py --root .
 ```
 
-🧪 Thirty-three tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names; the writer lands the two SVGs and the page it renders from them; the shipped [`tests/test_readme.py`](tests/test_readme.py) passes here before it is copied into another repository; the contract answers from the command line and as one JSON object, with exit code 1 on a stale count and 2 on a missing page; the committed link card is a 1200×630 PNG that the page points at; the page offers a motionless banner and a keyboard path; the command line answers `--version`; the kit installs as a package that names three commands; the emblem can be an image or absent; the token file keeps four colours, nine sections in order and four asset paths that exist; and the newest dated entry in [`CHANGELOG.md`](CHANGELOG.md) is the version in `VERSION`.
+🧪 Thirty-six tests: the repository passes all checks; a stale count, a reordered heading, a diverging shell block, a missing link target, a missing image, a missing token asset, a dead commit, a wrong badge, a wrong version badge, a banned word, a 🌐 site line that differs between the pages and a license badge that contradicts the LICENSE are each reported; the committed banner equals what the tokens render; the scaffold produces a repository that passes on the first try; the scaffold swaps the placeholder for a project picture and keeps the token pointing at it; the scaffold puts a project's own site on both pages, labels a site that is not the app, refuses to replace a page without `--force` and re-cuts the display faces for a new tagline; both pages must also carry the version badge that `VERSION` names; the writer lands the two SVGs and the page it renders from them; the shipped [`tests/test_readme.py`](tests/test_readme.py) passes here before it is copied into another repository; the contract answers from the command line and as one JSON object, with exit code 1 on a stale count and 2 on a missing page; the committed link card is a 1200×630 PNG that the page points at; the page offers a motionless banner and a keyboard path; the showcase gives each language its own page and the check covers both; the scaffold's `--dry-run` prints the plan and writes nothing; the command line answers `--version`; the kit installs as a package that names three commands; the emblem can be an image or absent; the token file keeps four colours, nine sections in order and four asset paths that exist; and the newest dated entry in [`CHANGELOG.md`](CHANGELOG.md) is the version in `VERSION`.
 
 ## ⭐ Star history
 

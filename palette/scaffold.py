@@ -90,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--live", help="the project's own site, such as a Vercel URL")
     parser.add_argument("--live-label", default="live", help="what the site is: live, demo, docs")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true", help="print the plan and write nothing")
     args = parser.parse_args(argv)
 
     target = Path(args.target).resolve()
@@ -97,6 +98,15 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("refusing to stamp the palette over itself")
     if (target / "README.md").exists() and not args.force:
         raise SystemExit(f"{target / 'README.md'} exists; pass --force to replace the README pair")
+
+    if args.dry_run:
+        print(f"dry run: would stamp {args.name} into {target}")
+        for relative in sorted(COPIES):
+            print(f"  {relative}")
+        for name in ("VERSION", "README.md", "README.fa.md", "docs/brand/banner.svg", "docs/brand/social.svg"):
+            print(f"  {name}")
+        print("nothing written")
+        return 0
 
     for relative, source in COPIES.items():
         destination = target / relative

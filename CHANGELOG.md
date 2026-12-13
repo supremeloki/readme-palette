@@ -16,6 +16,12 @@ must equal `VERSION`, and the suite fails when it does not.
   points at this commit. Nothing is deleted: the entries below, the tags
   `v1.3.0` and `v1.4.0` and their release pages stay as the record of the
   builds that led here.
+- The showcase is two pages now: `docs/index.html` in English and
+  `docs/fa/index.html` in Persian, each with its own `lang`, `dir`, metadata
+  and a link to the other. The README pair drops the other language's prose.
+- `palette/scaffold.py --dry-run` prints the files it would write and touches
+  nothing.
+- `docs/MIGRATION.md` describes moving an existing page onto the format.
 
 ## [1.4.0] - 2026-12-13
 

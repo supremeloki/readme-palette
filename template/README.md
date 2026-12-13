@@ -1,20 +1,20 @@
 <p align="center">
-  <img src="docs/brand/banner.svg" alt="{{NAME}} - {{TAGLINE_FA}}">
+  <img src="docs/brand/banner.svg" alt="{{NAME}}">
 </p>
 
 <div align="center">
 
 # {{NAME}}
 
-**{{TAGLINE_FA}}** · *{{DEFINITION_EN}}*
+*{{DEFINITION_EN}}*
+
+[English](README.md) · [فارسی](README.fa.md)
 
 ![tests](https://img.shields.io/badge/tests-{{TESTS}}-23D4D4?style=flat-square)
 ![version](https://img.shields.io/badge/version-{{VERSION}}-23D4D4?style=flat-square)
 {{LIVE_BADGE}}
 
 </div>
-
-{{DEFINITION_FA}}
 
 <!-- FILL: one paragraph, the problem, the mechanism, the result. No adjectives. -->
 

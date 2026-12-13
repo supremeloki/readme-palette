@@ -1,6 +1,7 @@
 {
   "name": "readme-palette",
   "home": "https://github.com/supremeloki/readme-palette",
+  "site": "https://supremeloki.github.io/readme-palette/",
   "support": "https://buymeacoffee.com/mk18dev",
   "wordmark": { "lead": "Readme", "accent": "Palette" },
   "emblem": { "mode": "monogram" },

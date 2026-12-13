@@ -229,6 +229,49 @@ class AssetTests(unittest.TestCase):
         self.assertIn('property="og:image"', page)
         self.assertIn("docs/brand/social.png", page)
 
+    def test_the_two_languages_live_on_separate_pages(self):
+        # One page per language: no Persian paragraph on the English page and
+        # no English paragraph on the Persian page, only a link between them.
+        en = brand.site_page(ROOT, "en")
+        fa = brand.site_page(ROOT, "fa")
+        _, project = brand.load(ROOT)
+        voice = project["voice"]
+        self.assertIn('<html lang="en" dir="ltr">', en)
+        self.assertIn('<html lang="fa" dir="rtl">', fa)
+        self.assertNotIn(str(voice["definition_fa"]), en)
+        self.assertNotIn(str(voice["definition_en"]), fa)
+        self.assertIn('href="fa/"', en)
+        self.assertIn('href="../"', fa)
+        self.assertIn('hreflang="fa"', en)
+        self.assertIn('hreflang="en"', fa)
+
+    def test_site_check_covers_both_languages(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy = copied(folder)
+            written = subprocess.run(
+                [sys.executable, str(copy / "palette/brand.py"), "--site"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(written.returncode, 0, written.stderr)
+            mirror = copy / "docs" / "fa" / "index.html"
+            self.assertTrue(mirror.exists())
+            self.assertEqual(mirror.read_text(encoding="utf-8"), brand.site_page(copy, "fa"))
+            checked = subprocess.run(
+                [sys.executable, str(copy / "palette/brand.py"), "--site-check"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+            mirror.write_text("stale", encoding="utf-8")
+            stale = subprocess.run(
+                [sys.executable, str(copy / "palette/brand.py"), "--site-check"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(stale.returncode, 1)
+            self.assertIn("docs/fa/index.html", stale.stdout.replace("\\", "/"))
+
     def test_the_writer_lands_both_svgs_and_the_page(self):
         with tempfile.TemporaryDirectory() as folder:
             copy = copied(folder)
@@ -287,6 +330,27 @@ class AssetTests(unittest.TestCase):
             self.assertIn("🌐 **Live** — [demo-app.vercel.app]", mirror)
             self.assertIn("سایت خودش", mirror)
             self.assertEqual(Contract(root=target).problems(), [])
+
+    def test_scaffold_dry_run_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "demo"
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "palette/scaffold.py"),
+                    "--target", str(target),
+                    "--name", "demo",
+                    "--lead", "Demo",
+                    "--accent", "Repo",
+                    "--dry-run",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertFalse(target.exists())
+            self.assertIn("dry run", done.stdout)
+            self.assertIn("nothing written", done.stdout)
 
     def test_scaffold_refuses_to_replace_an_existing_page(self):
         with tempfile.TemporaryDirectory() as folder:

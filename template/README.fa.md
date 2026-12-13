@@ -6,7 +6,9 @@
 
 # {{NAME}}
 
-**{{TAGLINE_FA}}** · *{{DEFINITION_EN}}*
+**{{TAGLINE_FA}}**
+
+[English](README.md) · [فارسی](README.fa.md)
 
 ![tests](https://img.shields.io/badge/tests-{{TESTS}}-23D4D4?style=flat-square)
 ![version](https://img.shields.io/badge/version-{{VERSION}}-23D4D4?style=flat-square)

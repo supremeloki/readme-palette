@@ -1,14 +1,14 @@
 readme-palette 1.0.0 - contract run 2026-12-13
 
 $ python -m unittest discover -s tests -t tests
-.................................
+....................................
 ----------------------------------------------------------------------
-Ran 33 tests in 64.300s
+Ran 36 tests in 16.091s
 
 OK
 
 $ python palette/contract.py --root .
-OK: 33 tests, version 1.0.0
+OK: 36 tests, version 1.0.0
 
 $ python -m ruff check .
 All checks passed!
@@ -16,12 +16,12 @@ All checks passed!
 $ python -m coverage report --fail-under=88
 Name                  Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------------------
-palette\brand.py        137      4     24      5    94%   37, 233-234, 340->351, 352->364, 372->375, 456
+palette\brand.py        157      5     30      7    94%   37, 233-234, 356->368, 369->382, 390->393, 395->397, 400, 513
 palette\contract.py     137     14     68      7    89%   46-54, 106, 132, 138, 157, 182, 208->203, 259
 -----------------------------------------------------------------
-TOTAL                   274     18     92     12    91%
+TOTAL                   294     19     98     14    91%
 
 1 empty file skipped.
 
 $ python palette/brand.py --root . --site-check
-docs/index.html matches the tokens
+both showcase pages match the tokens
