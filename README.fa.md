@@ -37,7 +37,7 @@
 
 ## 🌐 زنده
 
-🌐 **زنده** — [supremeloki.github.io/readme-palette](https://supremeloki.github.io/readme-palette/) · صفحهٔ نمایش خودِ کیت، ساخته‌شده از همین توکن‌ها
+> 🌐 **زنده** — [supremeloki.github.io/readme-palette](https://supremeloki.github.io/readme-palette/) · صفحهٔ نمایش خودِ کیت، ساخته‌شده از همین توکن‌ها
 
 *این خط بخشی از قالب است: هر پروژه‌ای که `--live` بگیرد نشانی خودش را همین‌جا می‌گیرد، و این مخزن به صفحهٔ بالا اشاره می‌کند.*
 

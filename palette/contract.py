@@ -31,7 +31,7 @@ SRC = re.compile(r'(?:src|href)="([^"]+)"')
 BADGE = re.compile(r"img\.shields\.io/badge/tests-(\d+)")
 VERSION_BADGE = re.compile(r"img\.shields\.io/badge/version-([0-9A-Za-z.%]+?)-(?:[0-9A-Fa-f]{3,8}|[a-z]+)\?")
 LICENSE_BADGE = re.compile(r"img\.shields\.io/badge/license-([A-Za-z0-9._%-]+)")
-SITE = re.compile(r"^🌐 \*\*[^*]+\*\*.+\]\((https?://[^)\s]+)\)", flags=re.MULTILINE)
+SITE = re.compile(r"^>? ?🌐 \*\*[^*]+\*\*.+\]\((https?://[^)\s]+)\)", flags=re.MULTILINE)
 CODE = re.compile(r"```.*?```", flags=re.DOTALL)
 HERE = Path(__file__).resolve().parent
 

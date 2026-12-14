@@ -157,8 +157,8 @@ def main(argv: list[str] | None = None) -> int:
         url = args.live.strip()
         host = urlparse(url if "//" in url else "https://" + url).netloc
         live_badge = f"![{label}](https://img.shields.io/badge/{label}-online-23D4D4?style=flat-square)"
-        live_line = f"🌐 **{title}** — [{host}]({url}) · a site of its own, checked by hand"
-        live_line_fa = f"🌐 **{title}** — [{host}]({url}) · سایت خودش، دستی بررسی می‌شود"
+        live_line = f"> 🌐 **{title}** — [{host}]({url}) · a site of its own, checked by hand"
+        live_line_fa = f"> 🌐 **{title}** — [{host}]({url}) · سایت خودش، دستی بررسی می‌شود"
 
     tests = str(Contract(root=target).counted())
     values = {

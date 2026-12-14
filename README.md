@@ -35,7 +35,7 @@ A README rots in one way: the page says a number the code stopped moving. This k
 
 ## 🌐 Live
 
-🌐 **Live** — [supremeloki.github.io/readme-palette](https://supremeloki.github.io/readme-palette/) · the kit's own showcase page, rendered from these tokens
+> 🌐 **Live** — [supremeloki.github.io/readme-palette](https://supremeloki.github.io/readme-palette/) · the kit's own showcase page, rendered from these tokens
 
 *The line belongs to the format: a project that passes `--live` puts its own address here, and this repository points at the page above.*
 
