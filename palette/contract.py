@@ -84,6 +84,14 @@ class Contract:
         """The files the tokens promise: banner, link card, the project's picture, the strip."""
         return {str(name): str(path) for name, path in dict(self.payload().get("assets", {})).items()}
 
+    def live(self) -> str:
+        """The address the live card points at, empty when the project has no site."""
+        path = self.root / "palette" / "project.json"
+        if not path.is_file():
+            return ""
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return str(data.get("live", "")).strip() if isinstance(data, dict) else ""
+
     def headings(self, name: str) -> list[str]:
         return re.findall(r"^## (.+)$", self.text(name), flags=re.MULTILINE)
 
@@ -146,6 +154,16 @@ class Contract:
         for name, path in self.assets().items():
             if not (self.root / path).exists():
                 found.append(f"tokens: the {name} asset {path} is missing")
+
+        live = self.live()
+        if live:
+            if not (self.root / "docs" / "brand" / "live.svg").exists():
+                found.append("the live card docs/brand/live.svg is missing")
+            for name in (self.readme, self.mirror):
+                if live not in self.text(name):
+                    found.append(f"{name}: the live card does not link to {live}")
+                if "docs/brand/live.svg" not in self.text(name):
+                    found.append(f"{name}: the live card image docs/brand/live.svg is not embedded")
 
         count = str(self.counted())
         for name, label, unit in (

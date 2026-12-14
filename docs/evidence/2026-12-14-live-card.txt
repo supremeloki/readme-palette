@@ -1,0 +1,10 @@
+readme-palette 1.0.0 - live card run 2026-12-14
+
+$ python palette/contract.py --root .
+OK: 37 tests, version 1.0.0
+
+$ python -m ruff check .
+All checks passed!
+
+$ GitHub markdown API (gfm), Live section
+<p dir="auto"><a href="https://supremeloki.github.io/readme-palette/" rel="nofollow"><img src="docs/brand/live.svg" alt="supremeloki.github.io" style="max-width: 100%;"></a></p>

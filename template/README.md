@@ -32,7 +32,7 @@
 
 ## 🌐 Live
 
-{{LIVE_LINE}}
+{{LIVE_CARD}}
 
 ## 🧭 What it is
 

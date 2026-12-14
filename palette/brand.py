@@ -23,6 +23,7 @@ import tempfile
 import xml.etree.ElementTree as ET  # nosec B405 - parses our own markup only
 from html import escape as escape_html
 from pathlib import Path
+from urllib.parse import urlparse
 
 BANNER = (880, 230)
 SOCIAL = (1200, 630)
@@ -215,6 +216,34 @@ def social_svg(root: Path, tokens: dict[str, object], project: dict[str, object]
 """
 
 
+def live_card_svg(root: Path, tokens: dict[str, object], project: dict[str, object]) -> str:
+    """The live address as a rounded chat bubble, drawn rather than typed.
+
+    Markdown cannot round a box, so the box is an SVG: a lavender bubble with
+    a tail, the host in the largest type, two ticks and the version. The page
+    links the image to the site, and the contract checks that link.
+    """
+    live = str(project.get("live", "")).strip()
+    if not live:
+        return ""
+    url = live if "//" in live else "https://" + live
+    host = urlparse(url).netloc or live
+    label = str(project.get("live_label") or "Live").strip() or "Live"
+    version_label = version(root, tokens)
+    latin = font(tokens, "latin")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="560" height="124" viewBox="0 0 560 124" role="img" aria-labelledby="title desc">
+  <title id="title">{escape_html(label)}: {escape_html(host)}</title>
+  <desc id="desc">{escape_html(url)}</desc>
+  <path d="M 32 4 H 528 Q 556 4 556 32 V 76 Q 556 104 528 104 H 68 L 38 122 L 46 104 H 32 Q 4 104 4 76 V 32 Q 4 4 32 4 Z" fill="#F2F0FF" stroke="#DCD6FF" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="34" cy="34" r="5" fill="#5A49D6"/>
+  <text x="50" y="39" font-family="{latin}" font-size="12" letter-spacing="2.6" fill="#5A49D6">{escape_html(label.upper())}</text>
+  <text x="34" y="70" font-family="{latin}" font-size="24" font-weight="600" fill="#211C3A">{escape_html(host)}</text>
+  <text x="34" y="92" font-family="{latin}" font-size="12" fill="#6E678A">checked by hand · v{escape_html(version_label)}</text>
+  <text x="522" y="70" text-anchor="end" font-family="{latin}" font-size="20" fill="#5A49D6">✓✓</text>
+</svg>
+"""
+
+
 def motion(svg: str) -> str:
     """The same drawing with every SMIL animation removed.
 
@@ -238,6 +267,13 @@ def write_assets(root: Path) -> tuple[Path, Path]:
     for name, svg in markup:
         (folder / name).write_text(svg, encoding="utf-8", newline="\n")
     (folder / "banner-static.svg").write_text(motion(markup[0][1]), encoding="utf-8", newline="\n")
+    card = live_card_svg(root, tokens, project)
+    if card:
+        try:
+            ET.fromstring(card)
+        except ET.ParseError as error:
+            raise SystemExit(f"live.svg is not well-formed XML: {error}") from error
+        (folder / "live.svg").write_text(card, encoding="utf-8", newline="\n")
     return folder / "banner.svg", folder / "social.svg"
 
 

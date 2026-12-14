@@ -103,8 +103,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"dry run: would stamp {args.name} into {target}")
         for relative in sorted(COPIES):
             print(f"  {relative}")
-        for name in ("VERSION", "README.md", "README.fa.md", "docs/brand/banner.svg", "docs/brand/social.svg"):
+        for name in (
+            "VERSION",
+            "README.md",
+            "README.fa.md",
+            "docs/brand/banner.svg",
+            "docs/brand/social.svg",
+        ):
             print(f"  {name}")
+        if args.live:
+            print("  docs/brand/live.svg")
         print("nothing written")
         return 0
 
@@ -113,6 +121,18 @@ def main(argv: list[str] | None = None) -> int:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(KIT / source, destination)
     (target / "VERSION").write_text(args.version.strip() + "\n", encoding="utf-8", newline="\n")
+    label = re.sub(r"[^a-z0-9]+", "", args.live_label.lower()) or "live"
+    title = args.live_label.strip().capitalize()
+    live_badge = ""
+    live_card = ""
+    live_url = ""
+    if args.live:
+        live_url = args.live.strip()
+        if "//" not in live_url:
+            live_url = "https://" + live_url
+        host = urlparse(live_url).netloc
+        live_badge = f"![{label}](https://img.shields.io/badge/{label}-online-23D4D4?style=flat-square)"
+        live_card = f"[![{host}](docs/brand/live.svg)]({live_url})"
     project = {
         "name": args.name,
         "wordmark": {"lead": args.lead, "accent": args.accent},
@@ -128,6 +148,9 @@ def main(argv: list[str] | None = None) -> int:
     }
     if args.home.strip():
         project["home"] = args.home.strip()
+    if live_url:
+        project["live"] = live_url
+        project["live_label"] = title
     (target / "palette" / "project.json").write_text(
         json.dumps(project, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
@@ -148,18 +171,6 @@ def main(argv: list[str] | None = None) -> int:
 
     from contract import Contract  # noqa: E402  (after the kit is in place)
 
-    label = re.sub(r"[^a-z0-9]+", "", args.live_label.lower()) or "live"
-    title = args.live_label.strip().capitalize()
-    live_badge = ""
-    live_line = ""
-    live_line_fa = ""
-    if args.live:
-        url = args.live.strip()
-        host = urlparse(url if "//" in url else "https://" + url).netloc
-        live_badge = f"![{label}](https://img.shields.io/badge/{label}-online-23D4D4?style=flat-square)"
-        live_line = f"> 🌐 **{title}** — [{host}]({url}) · a site of its own, checked by hand"
-        live_line_fa = f"> 🌐 **{title}** — [{host}]({url}) · سایت خودش، دستی بررسی می‌شود"
-
     tests = str(Contract(root=target).counted())
     values = {
         "NAME": args.name,
@@ -171,8 +182,7 @@ def main(argv: list[str] | None = None) -> int:
         "DEFINITION_EN": args.definition_en,
         "DEFINITION_FA": args.definition_fa,
         "LIVE_BADGE": live_badge,
-        "LIVE_LINE": live_line,
-        "LIVE_LINE_FA": live_line_fa,
+        "LIVE_CARD": live_card,
     }
     for source, destination in (("README.md", "README.md"), ("README.fa.md", "README.fa.md")):
         page = (KIT / "template" / source).read_text(encoding="utf-8")
@@ -203,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {social.relative_to(target)}")
     print(f"  Status rows claim {tests} tests")
     if args.live:
-        print(f"  {args.live_label.capitalize()} line: {host}")
+        print(f"  {args.live_label.capitalize()} card: {host}")
     print("next: fill the prose, then python -m unittest discover -s tests -t tests")
     return 0
 

@@ -19,8 +19,9 @@ must equal `VERSION`, and the suite fails when it does not.
 - The showcase is two pages now: `docs/index.html` in English and
   `docs/fa/index.html` in Persian, each with its own `lang`, `dir`, metadata
   and a link to the other. The README pair drops the other language's prose.
-- The Live section is one quote box on both pages, so the site link reads as a
-  separate card instead of a line of prose.
+- The Live section is a rounded bubble drawn as `docs/brand/live.svg` — label,
+  host, ticks and version from the same tokens — and linked to the site, so the
+  address reads as a card instead of a line of prose.
 - `palette/scaffold.py --dry-run` prints the files it would write and touches
   nothing.
 - `docs/MIGRATION.md` describes moving an existing page onto the format.

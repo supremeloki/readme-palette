@@ -229,6 +229,15 @@ class AssetTests(unittest.TestCase):
         self.assertIn('property="og:image"', page)
         self.assertIn("docs/brand/social.png", page)
 
+    def test_the_live_card_is_a_rounded_bubble(self):
+        tokens, project = brand.load(ROOT)
+        svg = brand.live_card_svg(ROOT, tokens, project)
+        self.assertTrue(svg.startswith("<svg"))
+        self.assertIn("Q 556 4 556 32", svg)
+        self.assertIn("L 38 122", svg)
+        self.assertIn("supremeloki.github.io", svg)
+        self.assertNotIn("<animate", svg)
+
     def test_the_two_languages_live_on_separate_pages(self):
         # One page per language: no Persian paragraph on the English page and
         # no English paragraph on the Persian page, only a link between them.
@@ -283,6 +292,7 @@ class AssetTests(unittest.TestCase):
             self.assertIn("<title>Readme Palette", page)
             self.assertIn('property="og:title"', page)
             self.assertIn(f"v{version}", page)
+            self.assertTrue((copy / "docs/brand/live.svg").exists())
 
     def test_scaffold_writes_a_repository_that_passes(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -325,10 +335,13 @@ class AssetTests(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             page = (target / "README.md").read_text(encoding="utf-8")
             mirror = (target / "README.fa.md").read_text(encoding="utf-8")
-            self.assertIn("🌐 **Live** — [demo-app.vercel.app](https://demo-app.vercel.app)", page)
+            self.assertIn(
+                "[![demo-app.vercel.app](docs/brand/live.svg)](https://demo-app.vercel.app)",
+                page,
+            )
             self.assertIn("badge/live-online", page)
-            self.assertIn("🌐 **Live** — [demo-app.vercel.app]", mirror)
-            self.assertIn("سایت خودش", mirror)
+            self.assertIn("](https://demo-app.vercel.app)", mirror)
+            self.assertTrue((target / "docs/brand/live.svg").exists())
             self.assertEqual(Contract(root=target).problems(), [])
 
     def test_scaffold_dry_run_writes_nothing(self):
@@ -394,7 +407,10 @@ class AssetTests(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             page = (target / "README.md").read_text(encoding="utf-8")
             self.assertIn("badge/docs-online", page)
-            self.assertIn("🌐 **Docs** — [demo.readthedocs.io](https://demo.readthedocs.io)", page)
+            self.assertIn(
+                "[![demo.readthedocs.io](docs/brand/live.svg)](https://demo.readthedocs.io)",
+                page,
+            )
             self.assertEqual(Contract(root=target).problems(), [])
 
     def test_scaffold_recuts_the_display_faces_for_new_words(self):
